@@ -82,11 +82,11 @@
 ---
 ### 📊 Stats, Streaks & Other Questionable Metrics:
 
-<div align="center">
+<!-- <div align="center">
 
 <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Parth-Sidhu-4&theme=github_dark&hide_border=false&include_all_commits=true&count_private=false&layout=compact" />
 
-<br>
+<br> -->
 
 <img src="https://github-readme-streak-stats.herokuapp.com/?user=Parth-Sidhu-4&theme=github_dark&hide_border=false" />
 
