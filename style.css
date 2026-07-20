@@ -119,6 +119,7 @@ body.lang-ru {
 .hero {
   position: relative; /* Change from sticky to relative */
   height: 100vh;
+  background-color: #050505; /* Black background for the frame */
   min-height: 750px; /* Add a minimum height */
   width: 100%;
   display: flex;
@@ -162,6 +163,9 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover; /* Cover the entire area */
+  transform: scale(0.92); /* Zoom out slightly to create a framed effect */
+  border-radius: 20px; /* Rounded corners for the frame */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9); /* Deep shadow */
   z-index: 0; /* Behind content and overlay */
 }
 
@@ -302,6 +306,45 @@ h3 {
   color: white;
   transform: translateY(-5px) scale(1.05); /* More pronounced lift and scale */
   box-shadow: 0 6px 15px rgba(229, 9, 20, 0.6); /* Stronger glow */
+}
+
+/* Skills Category Cards */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.8rem;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+.skill-category-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 12px;
+  transition: transform 0.3s ease, background-color 0.3s ease,
+    box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-category-card:hover {
+  transform: translateY(-5px);
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 40px rgba(229, 9, 20, 0.5);
+  border-color: #e50914;
+}
+
+.skill-category-card h3 {
+  color: #e50914;
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+}
+
+.skill-category-card p {
+  color: #e0e0e0;
+  line-height: 1.6;
 }
 
 /* Project Cards - Netflix-like movie/show cards (Original Styles Retained & Enhanced for Carousel) */
