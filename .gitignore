@@ -1,0 +1,13 @@
+node_modules/
+.svelte-kit/
+build/
+.env*
+.DS_Store
+
+src/lib/locales/
+src/lib/data/projects.json
+src/lib/data/history.json
+src/lib/data/skills.json
+src/lib/data/socials.json
+src/lib/data/writing.json
+src/lib/data/music.json

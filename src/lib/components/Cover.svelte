@@ -1,0 +1,630 @@
+<script lang="ts">
+  import { base } from '$app/paths';
+  import {
+    ArrowDown,
+    ArrowUpRight,
+    MousePointer2,
+    Pointer,
+    CornerDownLeft,
+  } from '@lucide/svelte';
+  import type { Dictionary } from '$lib/catalog';
+  let {
+    t,
+    locale,
+    open,
+  }: { t: Dictionary; locale: string; open: (id: string) => void } = $props();
+  let revealed = $state(false);
+  let hovered = $state(false);
+  let pinned = $state(false);
+  const visible = $derived(pinned ? revealed : hovered);
+</script>
+
+<section class={['hero', { translated: locale !== 'en' }]}>
+  <div class="identity" dir="ltr">
+    <div class="file">
+      <span aria-hidden="true"></span>PERSONNEL FILE
+    </div>
+    <h1 aria-label="Parth Sidhu">PARTH <br />SIDHU<i></i></h1>
+  </div>
+  <button
+    type="button"
+    class={['landscape', { visible }]}
+    aria-label="Reveal Parth behind the mask"
+    aria-pressed={visible}
+    onpointerenter={(e) => {
+      if (e.pointerType === 'mouse') hovered = true;
+    }}
+    onpointerleave={(e) => {
+      if (e.pointerType === 'mouse') {
+        hovered = false;
+        pinned = false;
+      }
+    }}
+    onclick={() => {
+      revealed = !visible;
+      pinned = true;
+    }}
+  >
+    <svg viewBox="499 72 1037 601" overflow="hidden">
+      <defs>
+        <clipPath id="skyline">
+          <path
+            d="M499 72H1536V673H499V658H534V600H594L635 561V514L603 509V462L499 461Z"
+          />
+        </clipPath>
+      </defs>
+      <image
+        href={base + '/images/cover.webp'}
+        clip-path="url(#skyline)"
+        width="1536"
+        height="1024"
+      />
+      <g transform="translate(499 72)">
+        <clipPath id="heroPortrait">
+          <path
+            d="M136 0 H748 V305 L694 342 L604 393 L467 429 L371 436 L265 417 L138 308Z"
+          />
+        </clipPath>
+        <defs>
+          <clipPath id="violetCuts">
+            <path
+              d="M160 36H544L461 102H200ZM220 144H642V165H220ZM245 240L548 205L516 271L245 297ZM330 333H665V350H330Z"
+            />
+          </clipPath>
+          <clipPath id="limeCuts">
+            <path
+              d="M345 12H690V34H345ZM202 108H550L464 139H202ZM167 180H646V201H167ZM255 306H519V328H255Z"
+            />
+          </clipPath>
+          <filter id="violetInk" color-interpolation-filters="sRGB">
+            <feColorMatrix
+              values=".35 .45 .1 0 .16  .08 .18 .04 0 0  .12 .28 .10 0 .49  0 0 0 1 0"
+            />
+          </filter>
+          <filter id="limeInk" color-interpolation-filters="sRGB">
+            <feColorMatrix
+              values=".12 .25 .04 0 0  .2 .42 .08 0 .3  .1 .3 .1 0 .09  0 0 0 1 0"
+            />
+          </filter>
+        </defs>
+        <g clip-path="url(#heroPortrait)">
+          <image
+            class="portrait-reveal"
+            href={base + '/images/unmasked.webp'}
+            x="-499"
+            y="-72"
+            width="1536"
+            height="1024"
+          />
+          {#if visible}
+            <g class="fracture" aria-hidden="true">
+              <g clip-path="url(#violetCuts)">
+                <image
+                  href={base + '/images/unmasked.webp'}
+                  x="-509"
+                  y="-81"
+                  width="1536"
+                  height="1024"
+                  filter="url(#violetInk)"
+                />
+              </g>
+              <g clip-path="url(#limeCuts)">
+                <image
+                  href={base + '/images/cover.webp'}
+                  x="-468"
+                  y="-72"
+                  width="1536"
+                  height="1024"
+                  filter="url(#limeInk)"
+                />
+              </g>
+            </g>
+          {/if}
+        </g>
+        <path
+          fill="#090809"
+          d="M650 601L729 574L681 580L733 556L690 555L792 528L765 539L868 514L846 530L981 492L962 502L1037 456V601Z"
+        />
+        <path
+          fill="#e21b23"
+          d="M705 601L832 566L758 594L949 541L797 601H747L786 585ZM920 601L1037 491V509L964 568L1037 516L1004 547L1037 529V548L957 601Z"
+        />
+        <path
+          fill="none"
+          stroke="#fff3df"
+          stroke-width="2"
+          d="M691 601Q881 544 1037 470M844 601Q962 519 1037 470M966 601L1037 470M808 563Q870 559 896 565Q938 554 985 567Q1009 582 1037 572M921 518Q948 516 963 521Q983 517 1007 526Q1029 536 1037 528M995 489Q1006 489 1012 488Q1018 488 1026 490L1037 490"
+        />
+        <path
+          class="sense"
+          fill="#090909"
+          stroke="#fff5ea"
+          stroke-width="3"
+          paint-order="stroke"
+          d="M203 145L161 113L169 111L124 72L187 110L177 114ZM205 172L147 158L152 153L90 145L168 145L162 153ZM207 197L164 209L166 202L112 224L182 207L177 212Z"
+        />
+      </g>
+    </svg>
+    <span class="reveal-cue" aria-hidden="true">
+      <img src={base + '/spider.svg'} alt="" />
+      <span class="mouse"><MousePointer2 size={18} /></span>
+      <span class="touch"><Pointer size={18} /></span>
+      <span class="key"><CornerDownLeft size={18} /></span>
+    </span>
+  </button>
+  <div class="intro">
+    <p class="role">{t.role}</p>
+    <p class="bio">{t.lead}</p>
+  </div>
+  <section class="about" aria-labelledby="about-heading" dir="auto">
+    <img src={base + t.photo} alt="Parth Sidhu" />
+    <div class="copy">
+      <h2 id="about-heading">{t.about_me_heading}</h2>
+      <p>{t.about_me_para1}</p>
+      <p>{t.about_me_para2}</p>
+      <p>{t.hobbies_text}</p>
+      <div class="actions">
+        <a class="solid" href="#projects">{t.explore} <ArrowDown /></a>
+        <a
+          class="line-link"
+          href={base + '/?file=resume'}
+          onclick={(e) => {
+            e.preventDefault();
+            open('resume');
+          }}
+        >
+          {t.resume}
+          <ArrowUpRight />
+        </a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 39.6cqw;
+    padding: 1.95cqw 2.9cqw 2.45cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    direction: ltr;
+  }
+  .identity {
+    display: flex;
+    flex-direction: column;
+    gap: 1.45cqw;
+  }
+  .file {
+    display: flex;
+    align-items: center;
+    font: 500 1.19cqw var(--mono);
+    gap: 1.6cqw;
+    letter-spacing: 0.015em;
+  }
+  .file span {
+    width: 6.6cqw;
+    height: 1.8cqw;
+    background: repeating-linear-gradient(
+      90deg,
+      #070707 0 2px,
+      transparent 2px 4px,
+      #070707 4px 5px,
+      transparent 5px 7px,
+      #070707 7px 11px,
+      transparent 11px 12px,
+      #070707 12px 13px,
+      transparent 13px 16px,
+      #070707 16px 18px,
+      transparent 18px 21px
+    );
+  }
+  h1 {
+    font: 400 10.9cqw/0.93 var(--display);
+    letter-spacing: 0.015em;
+    -webkit-text-stroke: 0.015em;
+    transform: scaleX(1.025);
+    transform-origin: left;
+    margin-left: -0.25cqw;
+  }
+  h1 i {
+    display: inline-block;
+    height: 0.205em;
+    width: 0.17em;
+    background: var(--red);
+    margin-left: 0.055em;
+  }
+  .landscape, .landscape :global(*) {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .landscape {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 67.51%;
+    z-index: -1;
+    mix-blend-mode: multiply;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .sense {
+    opacity: 0;
+    transform-origin: 210px 170px;
+  }
+  .visible .sense {
+    animation: tingle 0.52s ease-out;
+  }
+  @keyframes tingle {
+    0% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    25%,
+    65% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.2);
+    }
+  }
+  .portrait-reveal {
+    clip-path: polygon(0 0, 0 0, -35% 100%, -35% 100%);
+    transition: clip-path 0.42s cubic-bezier(0.4, 0, 0.15, 1);
+  }
+  .visible .portrait-reveal {
+    clip-path: polygon(0 0, 140% 0, 105% 100%, -35% 100%);
+  }
+  .fracture {
+    animation: split 0.46s steps(1, end) both;
+  }
+  @keyframes split {
+    0% {
+      transform: translate(-16px, 6px);
+      opacity: 0.88;
+    }
+    20% {
+      transform: translate(25px, -5px);
+      opacity: 1;
+    }
+    40% {
+      transform: translate(-8px, 0);
+      opacity: 0.6;
+    }
+    63% {
+      transform: translate(12px, 3px);
+      opacity: 0.78;
+    }
+    82% {
+      transform: translate(-3px, 0);
+      opacity: 0.35;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  .reveal-cue {
+    position: absolute;
+    left: 45%;
+    top: 28%;
+    width: clamp(30px, 3.2vw, 49px);
+    aspect-ratio: 1;
+    pointer-events: none;
+    transition: opacity 0.12s;
+    transform-origin: 50% -100%;
+    animation: sway 1.25s ease-in-out infinite alternate;
+  }
+  .reveal-cue img {
+    width: 100%;
+    transform: rotate(180deg);
+  }
+  .reveal-cue::before {
+    content: '';
+    position: absolute;
+    bottom: 92%;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: var(--paper);
+    box-shadow: 1px 0 black;
+  }
+  @keyframes sway {
+    from {
+      transform: rotate(-14deg);
+    }
+    to {
+      transform: rotate(14deg);
+    }
+  }
+  .reveal-cue span {
+    position: absolute;
+    bottom: -32%;
+    right: -29%;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid;
+    border-radius: 50%;
+    padding: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fracture {
+      display: none;
+    }
+  }
+  .about {
+    order: 3;
+    width: 100%;
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: clamp(112px, 12cqw, 190px) 1fr;
+    gap: 2.5cqw;
+    align-items: center;
+    padding: 1.6cqw 0 0;
+    border-top: 2px solid;
+  }
+  .about img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 3px solid;
+    box-shadow: 5px 5px var(--red);
+    transform: rotate(-3deg);
+    background: var(--paper);
+  }
+  .about p {
+    font: 400 clamp(17px, 1.34cqw, 23px)/1.38 var(--sans);
+    margin-top: 0.35em;
+  }
+  .about .actions {
+    margin-top: 1em;
+  }
+  .hero .intro {
+    min-height: 13.95cqw;
+  }
+  @media (max-width: 900px) {
+    .hero .intro {
+      min-height: auto;
+    }
+    .about {
+      padding-top: 20px;
+    }
+  }
+  @media (max-width: 600px) {
+    .about {
+      display: block;
+    }
+    .about img {
+      float: inline-start;
+      width: 26%;
+      margin: 4px 0 14px;
+      margin-inline-end: 18px;
+    }
+    .about .actions {
+      clear: both;
+    }
+  }
+  .reveal-cue span {
+    display: none;
+  }
+  .reveal-cue .mouse {
+    display: grid;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .reveal-cue .mouse {
+      display: none;
+    }
+    .reveal-cue .touch {
+      display: grid;
+    }
+  }
+  .landscape:focus-visible .reveal-cue span {
+    display: none;
+  }
+  .landscape:focus-visible .reveal-cue .key {
+    display: grid;
+  }
+  .visible .reveal-cue {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-cue {
+      animation: none;
+    }
+  }
+  .landscape:focus-visible {
+    outline-offset: -5px;
+  }
+  .identity,
+  .intro {
+    z-index: 1;
+  }
+  .identity {
+    pointer-events: none;
+  }
+  .landscape > svg {
+    width: 100%;
+    display: block;
+  }
+  .intro {
+    max-width: 39cqw;
+    margin-top: 0.49cqw;
+  }
+  .role {
+    font: 400 1.83cqw/1.22 var(--display);
+    letter-spacing: 0.018em;
+    -webkit-text-stroke: 0.02em;
+  }
+  .bio {
+    white-space: pre-line;
+    font: 500 1.2cqw/1.36 var(--mono);
+    letter-spacing: -0.023em;
+    max-width: 38.8cqw;
+    margin: 0.82cqw 0 1.73cqw;
+  }
+  .actions {
+    display: flex;
+    gap: 2.9cqw;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .actions .solid {
+    font-size: 1.65cqw;
+    padding: 0.71cqw 1.7cqw;
+  }
+  .actions .line-link {
+    font-size: 1.4cqw;
+  }
+  .translated .intro {
+    width: 35cqw;
+    max-width: 35cqw;
+  }
+  .translated .role {
+    -webkit-text-stroke: 0;
+    font: 800 clamp(18px, 1.65cqw, 30px)/1.3 var(--sans);
+  }
+  .translated .bio {
+    font: 500 max(16px, 1.25cqw)/1.45 var(--sans);
+  }
+  :global(html[dir='rtl']) .intro {
+    direction: rtl;
+  }
+  @media (max-width: 1150px) {
+    .bio {
+      white-space: normal;
+    }
+    .bio {
+      font: 500 16px/1.28 var(--sans);
+      max-width: 36cqw;
+    }
+    .file {
+      font-size: 14px;
+    }
+    .actions .solid {
+      font-size: 19px;
+      padding: 10px 18px;
+    }
+    .actions .line-link {
+      font-size: 16px;
+    }
+    .role {
+      font-size: 1.85cqw;
+    }
+    .landscape {
+      top: 0;
+      bottom: auto;
+    }
+    .hero {
+      padding-bottom: 1.8cqw;
+    }
+  }
+  @media (max-width: 900px) {
+    .hero {
+      padding: 3cqw 4cqw;
+      min-height: 0;
+    }
+    .landscape {
+      top: 0;
+      bottom: auto;
+      width: 67%;
+      right: 0%;
+    }
+    .file {
+      font-size: clamp(10px, 1.75cqw, 14px);
+      gap: 1.4cqw;
+    }
+    .identity {
+      gap: 2.7cqw;
+    }
+    h1 {
+      font-size: 11.8cqw;
+    }
+    .hero .intro,
+    .hero.translated .intro {
+      margin-top: 10.5cqw;
+      width: 100%;
+      max-width: none;
+    }
+    .role {
+      font-size: clamp(20px, 3.5cqw, 32px);
+    }
+    .bio {
+      font: 500 16px/1.42 var(--mono);
+      max-width: 68ch;
+      margin: 12px 0 18px;
+    }
+    .actions {
+      gap: 6cqw;
+    }
+  }
+  @media (max-width: 600px) {
+    .hero {
+      padding: 5cqw 5cqw 6cqw;
+    }
+    .landscape {
+      position: relative;
+      width: 82%;
+      clip-path: polygon(
+        22% 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 76%,
+        19% 74%,
+        23% 70%,
+        24% 63%,
+        21% 50%,
+        20% 36%,
+        21% 21%
+      );
+      margin: 3cqw -5.555% 0 auto;
+      right: auto;
+      order: 1;
+      top: auto;
+    }
+    .identity {
+      gap: 4cqw;
+    }
+    h1 {
+      font-size: 14.8cqw;
+      line-height: 0.98;
+      position: absolute;
+      top: 14cqw;
+      left: 4.7cqw;
+      z-index: 2;
+    }
+    .file {
+      font-size: clamp(12px, 3cqw, 15px);
+      gap: 3cqw;
+    }
+    .file span {
+      width: 15cqw;
+      height: 4cqw;
+    }
+    .hero .intro,
+    .hero.translated .intro {
+      order: 2;
+      margin-top: 4cqw;
+    }
+    .role {
+      font-size: clamp(16px, 4.65cqw, 25px);
+    }
+    .bio {
+      font-size: 16px;
+      letter-spacing: -0.04em;
+    }
+    .actions .solid {
+      font-size: 18px;
+      padding: 12px 15px;
+    }
+    .actions {
+      gap: 5cqw;
+    }
+  }
+</style>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501 66" role="img" aria-label="Parth’s Almanac">
+<defs>
+<path id="P" d="M0 54V1H31V29L23 36H10V49ZM10 10V27H21V10Z"/>
+<path id="A" d="M0 52L8 1H27L34 52H23L22 41H12L10 52ZM13 32H21L18 10H16Z"/>
+<path id="R" d="M0 52V1H31V27L24 32L34 54L21 50L14 34H10V52ZM10 10V25H21V10Z"/>
+<path id="T" d="M0 1H35L30 11H21V52H10V11H0Z"/>
+<path id="H" d="M0 1H10V21H21V1H31V52H21V31H10V52H0Z"/>
+<path id="S" d="M32 1L27 11H10V20L31 27V52H0L5 42H21V34L0 27V1Z"/>
+<path id="L" d="M0 1H10V42H29L24 52H0Z"/>
+<path id="M" d="M0 52V1H12L21 23L29 1H41V52H31V23L21 45L10 23V52Z"/>
+<path id="N" d="M0 52V1H11L24 30V1H34V52H23L10 24V52Z"/>
+<path id="C" d="M32 1L27 11H10V42H32L26 52H0V1Z"/>
+<g id="type" fill-rule="evenodd">
+<use href="#P"/><use href="#A" x="33"/><use href="#R" x="71"/><use href="#T" x="105"/><use href="#H" x="141"/><path d="M176 1H187L178 16H174Z"/><use href="#S" x="188"/>
+<use href="#A" x="239"/><use href="#L" x="277"/><use href="#M" x="308"/><use href="#A" x="353"/><use href="#N" x="391"/><use href="#A" x="429"/><use href="#C" x="467"/>
+</g></defs>
+<g transform="translate(13 5) skewX(-13) scale(.97 1)">
+<use href="#type" fill="#d71a22" x="-2" y="4"/><use href="#type" stroke="#fcf5e9" stroke-width="2" fill="#090909" paint-order="stroke"/>
+</g></svg>

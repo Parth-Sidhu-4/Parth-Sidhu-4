@@ -1,0 +1,354 @@
+media:
+  input: static/uploads
+  output: /uploads
+  extensions:
+  - jpg
+  - jpeg
+  - webp
+  - png
+i18n:
+  default: en
+  locales:
+  - code: en
+    label: English
+  - code: hi
+    label: हिन्दी
+  - code: pa
+    label: ਪੰਜਾਬੀ
+  - code: pa-Arab
+    label: پنجابی
+  - code: ur
+    label: اردو
+  - code: gu
+    label: ગુજરાતી
+  - code: or
+    label: ଓଡ଼ିଆ
+  - code: bj
+    label: भोजपुरी
+  - code: bn
+    label: বাংলা
+  - code: mr
+    label: मराठी
+  - code: ta
+    label: தமிழ்
+  - code: te
+    label: తెలుగు
+  - code: ml
+    label: മലയാളം
+  - code: kn
+    label: ಕನ್ನಡ
+  - code: sd
+    label: سنڌي
+  - code: zh-Hans
+    label: 简体中文
+  - code: zh-Hant
+    label: 繁體中文
+  - code: ko
+    label: 한국어
+  - code: ja
+    label: 日本語
+  - code: ar
+    label: العربية
+  - code: fa
+    label: فارسی
+  - code: fr
+    label: Français
+  - code: de
+    label: Deutsch
+  - code: es
+    label: Español
+  - code: pt
+    label: Português
+  - code: it
+    label: Italiano
+  - code: ru
+    label: Русский
+  - code: tr
+    label: Türkçe
+  - code: nl
+    label: Nederlands
+  - code: sv
+    label: Svenska
+content:
+- name: projects
+  label: Projects
+  type: collection
+  path: content/projects
+  format: json
+  filename: '{fields.id}.json'
+  view:
+    primary: id
+    fields:
+    - id
+    - order
+  i18n:
+    scheme: fields
+  fields:
+  - name: id
+    label: Id
+    type: string
+    required: true
+    description: Permanent link ID, e.g. flight-radar. Use lowercase English letters,
+      digits and hyphens.
+  - name: order
+    label: Order
+    type: number
+    description: Lower numbers appear first. Default 100.
+  - name: title
+    label: Title
+    type: string
+    localized: true
+  - name: description
+    label: Description
+    type: text
+    localized: true
+  - name: card
+    label: Card
+    type: string
+    description: Optional short English title
+  - name: category
+    label: Category
+    type: string
+    required: true
+  - name: tools
+    label: Tools
+    type: string
+    required: true
+  - name: url
+    label: Url
+    type: string
+  - name: image
+    label: Image
+    type: image
+  - name: art
+    label: Art
+    type: number
+    description: Existing artwork index. Leave blank for new uploads.
+- name: writing
+  label: Writing
+  type: collection
+  path: content/writing
+  format: json
+  filename: '{fields.id}.json'
+  view:
+    primary: id
+    fields:
+    - id
+    - order
+  fields:
+  - name: id
+    label: Id
+    type: string
+    required: true
+    description: Permanent link ID, e.g. flight-radar. Use lowercase English letters,
+      digits and hyphens.
+  - name: order
+    label: Order
+    type: number
+    description: Lower numbers appear first. Default 100.
+  - name: type
+    label: Type
+    type: select
+    options:
+      values:
+      - poem
+      - article
+    required: true
+  - name: lang
+    label: Lang
+    type: string
+    required: true
+    description: Language code, e.g. en or hi
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: abstract
+    label: Abstract
+    type: text
+    required: true
+  - name: body
+    label: Body
+    type: text
+    required: true
+    description: Plain text. Articles also support p, strong, em and br tags.
+  - name: image
+    label: Image
+    type: image
+- name: experience
+  label: Experience
+  type: collection
+  path: content/experience
+  format: json
+  filename: '{fields.id}.json'
+  view:
+    primary: id
+    fields:
+    - id
+    - order
+  i18n:
+    scheme: fields
+  fields:
+  - name: id
+    label: Id
+    type: string
+    required: true
+    description: Permanent link ID, e.g. flight-radar. Use lowercase English letters,
+      digits and hyphens.
+  - name: order
+    label: Order
+    type: number
+    description: Lower numbers appear first. Default 100.
+  - name: name
+    label: Name
+    type: string
+    localized: true
+  - name: role
+    label: Role
+    type: string
+    localized: true
+  - name: date
+    label: Date
+    type: string
+    localized: true
+  - name: description
+    label: Description
+    type: text
+    localized: true
+  - name: logo
+    label: Logo
+    type: image
+- name: education
+  label: Education
+  type: collection
+  path: content/education
+  format: json
+  filename: '{fields.id}.json'
+  view:
+    primary: id
+    fields:
+    - id
+    - order
+  i18n:
+    scheme: fields
+  fields:
+  - name: id
+    label: Id
+    type: string
+    required: true
+    description: Permanent link ID, e.g. flight-radar. Use lowercase English letters,
+      digits and hyphens.
+  - name: order
+    label: Order
+    type: number
+    description: Lower numbers appear first. Default 100.
+  - name: name
+    label: Name
+    type: string
+    localized: true
+  - name: degree
+    label: Degree
+    type: string
+    localized: true
+  - name: logo
+    label: Logo
+    type: image
+- name: profile
+  label: Profile
+  type: file
+  path: content/profile.json
+  format: json
+  i18n:
+    scheme: fields
+  fields:
+  - name: photo
+    label: Photo
+    type: image
+  - name: role
+    label: Role
+    type: string
+    localized: true
+  - name: lead
+    label: Lead
+    type: text
+    localized: true
+  - name: about_me_heading
+    label: About Me Heading
+    type: string
+    localized: true
+  - name: about_me_para1
+    label: About Me Para1
+    type: text
+    localized: true
+  - name: about_me_para2
+    label: About Me Para2
+    type: text
+    localized: true
+  - name: hobbies_text
+    label: Hobbies Text
+    type: text
+    localized: true
+- name: skills
+  label: Skills
+  type: file
+  path: content/skills.json
+  format: json
+  fields:
+  - name: group1
+    label: Programming Languages
+    type: text
+  - name: group2
+    label: Embedded & Hardware Tools
+    type: text
+  - name: group3
+    label: AI/ML
+    type: text
+  - name: group4
+    label: Backend, Cloud & DevOps
+    type: text
+  - name: group5
+    label: AI-Assisted Development
+    type: text
+- name: socials
+  label: Socials
+  type: file
+  path: content/socials.json
+  format: json
+  fields:
+  - name: links
+    label: Links
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Name
+      type: string
+      required: true
+    - name: url
+      label: Url
+      type: string
+      required: true
+- name: music
+  label: Mixtape
+  type: file
+  path: content/music.json
+  format: json
+  fields:
+  - name: tracks
+    label: Tracks
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: artist
+      label: Artist
+      type: string
+      required: true
+    - name: video
+      label: YouTube video ID
+      type: string
+      required: true
+      description: Enter only the 11 characters after youtu.be/ and before any question mark.

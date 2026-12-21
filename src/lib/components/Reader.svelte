@@ -1,0 +1,138 @@
+<script lang="ts">
+  import { X, Printer, ArrowUpRight } from '@lucide/svelte';
+  import { base } from '$app/paths';
+
+  import { writing, projects, textOf, type Dictionary } from '$lib/catalog';
+  import Plate from './Plate.svelte';
+  import Record from './Record.svelte';
+  let { id, t, close }: { id: string; t: Dictionary; close: () => void } = $props();
+  const project = $derived(projects.find((p) => p.id === id));
+  const entry = $derived(writing.find((w) => w.id === id));
+  const isResume = $derived(id === 'resume');
+  const title = $derived(project ? t['project_' + id + '_title'] : (entry?.title ?? t.resume));
+</script>
+
+<div class="inside">
+  <div class="tools">
+    <button class="back" aria-label={t.close} onclick={close}><X />{t.close}</button>
+    {#if isResume}<button class="print" onclick={() => window.print()}>
+        <Printer size={18} />{t.print}
+      </button>{/if}
+  </div>
+  <div class="paper">
+    {#if project}
+      <Plate image={project.image} art={project.art} />
+      <div class="meta" dir="ltr">{project.category} &nbsp; / &nbsp; {project.tools}</div>
+      <h2>{title}</h2>
+      <p class="description">{t['project_' + id + '_desc']}</p>
+      {#if project.url}<a class="solid" href={project.url} target="_blank" rel="noreferrer">
+          {t.view_project_link}
+          <ArrowUpRight />
+        </a>{/if}
+    {:else if entry}
+      <article lang={entry.lang} dir="ltr">
+        <h2>{entry.title}</h2>
+        {#if entry.type === 'poem'}
+          <div class="verse">{textOf(entry)}</div>
+          {#if id === 'poem-lost-whispers-of-hope'}
+            <a
+              class="line-link"
+              href="https://www.instagram.com/reel/DHI-WSePT4W/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Instagram <ArrowUpRight />
+            </a>
+          {/if}
+        {:else}
+          {#if entry.image}<img src={base + entry.image} alt="" />{/if}
+          <!-- Only repository-authored static HTML, validated by scripts/check.mjs. -->
+          {@html textOf(entry)}
+        {/if}
+      </article>
+    {:else if isResume}
+      <Record {t} resume />
+    {/if}
+  </div>
+</div>
+
+<style>
+  .inside {
+    max-width: 920px;
+    margin: auto;
+  }
+  .back {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-inline-end: auto;
+    text-decoration: none;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--paper);
+    border-bottom: 2px solid;
+    padding: 8px 12px 8px 4%;
+    gap: 10px;
+    font: 500 16px var(--mono);
+  }
+  .print {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 17px var(--sans);
+  }
+  .paper {
+    padding: clamp(18px, 4vw, 46px);
+  }
+  .meta {
+    font: 500 15px/1.4 var(--mono);
+    margin: 1.5rem 0;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  h2 {
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.15;
+    display: block;
+  }
+  .description {
+    font: 400 21px/1.5 var(--sans);
+    margin: 1.2rem 0;
+  }
+  article {
+    font:
+      20px/1.65 Georgia,
+      serif;
+  }
+  article img {
+    max-width: 100%;
+    display: block;
+    margin: 1.8rem auto;
+    max-height: 330px;
+  }
+  article :global(p) {
+    margin: 1em 0;
+  }
+  article:lang(hi) h2 {
+    font-family: var(--sans);
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .verse {
+    white-space: pre-line;
+    margin-block: 1.4rem;
+  }
+  @media print {
+    .tools {
+      display: none;
+    }
+    .paper {
+      padding: 0;
+    }
+  }
+</style>

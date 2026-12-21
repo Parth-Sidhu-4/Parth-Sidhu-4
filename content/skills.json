@@ -1,0 +1,7 @@
+{
+  "group1": "Python, C++ (Intermediate); JavaScript, HTML/CSS, Java, Svelte (Basic)",
+  "group2": "Microcontrollers (ESP32), TinyML, Edge Computing, ROS2, Cadence Virtuoso, AutoCAD, Edge Impulse, Tkinter",
+  "group3": "TensorFlow, Keras, OpenCV, LightGBM, XGBoost, GAN, RAG, Neural Surrogates",
+  "group4": "FastAPI, REST APIs, Supabase, Docker, GitHub Actions (CI/CD), Firebase, Git/GitHub",
+  "group5": "Claude Code, Codex, Antigravity"
+}
