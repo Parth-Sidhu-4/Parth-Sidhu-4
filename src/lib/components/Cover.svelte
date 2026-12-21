@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import { base } from '$app/paths';
   import {
     ArrowDown,
@@ -13,10 +14,25 @@
     locale,
     open,
   }: { t: Dictionary; locale: string; open: (id: string) => void } = $props();
-  let revealed = $state(false);
-  let hovered = $state(false);
-  let pinned = $state(false);
-  const visible = $derived(pinned ? revealed : hovered);
+  let phase = $state<'mask' | 'opening' | 'portrait' | 'closing'>('mask');
+  const visible = $derived(phase !== 'mask');
+  const returning = $derived(phase === 'closing');
+  const incoming = $derived(base + (returning ? '/images/cover.webp' : '/images/unmasked.webp'));
+  const outgoing = $derived(base + (returning ? '/images/unmasked.webp' : '/images/cover.webp'));
+  let timer: ReturnType<typeof setTimeout>;
+  function reveal() {
+    if (phase !== 'mask') return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    phase = still ? 'portrait' : 'opening';
+    timer = setTimeout(() => {
+      phase = 'portrait';
+      timer = setTimeout(() => {
+        phase = still ? 'mask' : 'closing';
+        if (!still) timer = setTimeout(() => phase = 'mask', 380);
+      }, 1800);
+    }, still ? 0 : 460);
+  }
+  onDestroy(() => clearTimeout(timer));
 </script>
 
 <section class={['hero', { translated: locale !== 'en' }]}>
@@ -28,22 +44,10 @@
   </div>
   <button
     type="button"
-    class={['landscape', { visible }]}
+    class={['landscape', phase, { visible }]}
     aria-label="Reveal Parth behind the mask"
-    aria-pressed={visible}
-    onpointerenter={(e) => {
-      if (e.pointerType === 'mouse') hovered = true;
-    }}
-    onpointerleave={(e) => {
-      if (e.pointerType === 'mouse') {
-        hovered = false;
-        pinned = false;
-      }
-    }}
-    onclick={() => {
-      revealed = !visible;
-      pinned = true;
-    }}
+    onpointerenter={(e) => { if (e.pointerType === 'mouse') reveal(); }}
+    onclick={reveal}
   >
     <svg viewBox="499 72 1037 601" overflow="hidden">
       <defs>
@@ -66,6 +70,12 @@
           />
         </clipPath>
         <defs>
+          <pattern id="screenDots" width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.6" fill="#160f29"/>
+          </pattern>
+          <clipPath id="rips">
+            <path d="M190 53h452v9H190zM214 94h270v23H214zM185 166h485v8H185zM209 207h331v32H209zM290 285h372v6H290zM240 319h318v17H240zM290 370h231v28H290z"/>
+          </clipPath>
           <clipPath id="violetCuts">
             <path
               d="M160 36H544L461 102H200ZM220 144H642V165H220ZM245 240L548 205L516 271L245 297ZM330 333H665V350H330Z"
@@ -96,27 +106,22 @@
             width="1536"
             height="1024"
           />
-          {#if visible}
+          {#if phase === 'opening' || phase === 'closing'}
             <g class="fracture" aria-hidden="true">
               <g clip-path="url(#violetCuts)">
-                <image
-                  href={base + '/images/unmasked.webp'}
-                  x="-509"
-                  y="-81"
-                  width="1536"
-                  height="1024"
-                  filter="url(#violetInk)"
-                />
+                <image class="offset-a" href={incoming} x="-499" y="-72" width="1536" height="1024" filter="url(#violetInk)" />
               </g>
               <g clip-path="url(#limeCuts)">
-                <image
-                  href={base + '/images/cover.webp'}
-                  x="-468"
-                  y="-72"
-                  width="1536"
-                  height="1024"
-                  filter="url(#limeInk)"
-                />
+                <image class="offset-b" href={outgoing} x="-499" y="-72" width="1536" height="1024" filter="url(#limeInk)" />
+              </g>
+              <g class="echo" clip-path="url(#rips)">
+                <image href={outgoing} x="-499" y="-72" width="1536" height="1024" />
+                <path fill="url(#screenDots)" d="M178 0H705V430H178Z"/>
+              </g>
+              <g class="offset-b" fill="#c6ff30">
+                <path d="M248 83h114v4H248zM528 279h123v5H528zM319 343h55v3h-55z"/>
+                <path fill="#af38ff" d="M191 181h131v6H191zM432 118h148v3H432zM382 373h96v6h-96z"/>
+                <path stroke="#20edff" stroke-width="3" fill="none" d="M225 99l16 16m0-16-16 16m310 114h22m-11-11v22M340 314l14 14m0-14-14 14"/>
               </g>
             </g>
           {/if}
@@ -274,41 +279,62 @@
       transform: scale(1.2);
     }
   }
-  .portrait-reveal {
-    clip-path: polygon(0 0, 0 0, -35% 100%, -35% 100%);
-    transition: clip-path 0.42s cubic-bezier(0.4, 0, 0.15, 1);
+  .portrait-reveal {opacity:0}
+  .portrait .portrait-reveal, .opening .portrait-reveal {opacity:1}
+  .opening {--burst:460ms;--direction:normal}
+  .closing {--burst:380ms;--direction:reverse}
+  .opening .portrait-reveal,.closing .portrait-reveal {
+    animation: swap var(--burst) steps(1,end) var(--direction) both;
   }
-  .visible .portrait-reveal {
-    clip-path: polygon(0 0, 140% 0, 105% 100%, -35% 100%);
+  .fracture,.offset-a,.offset-b,.echo {
+    animation: burst var(--burst) steps(1,end) var(--direction) both;
+    pointer-events:none;
   }
-  .fracture {
-    animation: split 0.46s steps(1, end) both;
+  .offset-a {animation-name:slice}
+  .offset-b {animation-name:drift}
+  .echo {animation-name:tear}
+  @keyframes swap {
+    0%,24% {opacity:0}
+    15% {opacity:.36;transform:translate(8px,-2px)}
+    36% {opacity:.92;transform:translate(-4px,2px)}
+    48% {opacity:.54;transform:translate(3px,0)}
+    61%,100% {opacity:1;transform:none}
   }
-  @keyframes split {
-    0% {
-      transform: translate(-16px, 6px);
-      opacity: 0.88;
-    }
-    20% {
-      transform: translate(25px, -5px);
-      opacity: 1;
-    }
-    40% {
-      transform: translate(-8px, 0);
-      opacity: 0.6;
-    }
-    63% {
-      transform: translate(12px, 3px);
-      opacity: 0.78;
-    }
-    82% {
-      transform: translate(-3px, 0);
-      opacity: 0.35;
-    }
-    100% {
-      opacity: 0;
-      visibility: hidden;
-    }
+  @keyframes burst {
+    0%,100% {opacity:0}
+    7% {opacity:.55}
+    19% {opacity:.92}
+    31% {opacity:.5}
+    43% {opacity:1}
+    60% {opacity:.68}
+    74% {opacity:.28}
+    83% {opacity:.48}
+    92% {opacity:.18}
+  }
+  @keyframes slice {
+    0%,100% {transform:none}
+    9% {transform:translate(-14px,2px)}
+    23% {transform:translate(29px,-5px)}
+    39% {transform:translate(-41px,4px)}
+    56% {transform:translate(12px,0)}
+    70% {transform:translate(-6px,-2px)}
+    84% {transform:translate(4px,0)}
+  }
+  @keyframes drift {
+    0%,100% {transform:none}
+    12% {transform:translate(18px,-2px)}
+    28% {transform:translate(-24px,6px)}
+    42% {transform:translate(32px,-3px)}
+    62% {transform:translate(-15px,2px)}
+    79% {transform:translate(9px,0)}
+  }
+  @keyframes tear {
+    0%,100% {transform:none}
+    15% {transform:translate(-8px,0)}
+    34% {transform:translate(42px,5px)}
+    50% {transform:translate(-22px,-3px)}
+    69% {transform:translate(12px,0)}
+    85% {transform:translate(-3px,0)}
   }
   .reveal-cue {
     position: absolute;
