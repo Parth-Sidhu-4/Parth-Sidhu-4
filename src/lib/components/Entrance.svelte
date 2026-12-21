@@ -47,7 +47,7 @@
       <button onclick={()=>enter(true)}><Volume2 size={20}/> Enter with sound <ArrowRight size={20}/></button>
       <button onclick={()=>enter(false)}><VolumeX size={18}/> Enter silently</button>
     </div>
-    <p>Sound loads YouTube, which receives device and IP data and may set cookies. <a href={base+'/credits/#part-7'} target="_blank" rel="noopener">Privacy</a></p>
+    <p>Music starts at the mixtape. Enabling YouTube shares device and IP data and may set cookies. <a href={base+'/credits/#part-7'} target="_blank" rel="noopener">Privacy</a></p>
   </div>
 </dialog>
 <style>

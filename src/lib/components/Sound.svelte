@@ -1,7 +1,7 @@
 <script lang="ts">
   import {onMount,tick} from 'svelte';
   import {base} from '$app/paths';
-  import {Volume2,VolumeX,X,Play,SkipForward} from '@lucide/svelte';
+  import {Disc3,Volume2,VolumeX,X,Play,SkipForward} from '@lucide/svelte';
   import {deck} from '$lib/music.svelte';
   const d=deck();
   type Player={getCurrentTime():number;getDuration():number;seekTo(seconds:number,allow:boolean):void;mute():void;unMute():void;isMuted():boolean;playVideo():void;destroy():void};
@@ -10,14 +10,15 @@
   let remember=$state(false),ready=$state(false),failed=$state(false);
   let frame=$state<HTMLIFrameElement>(), player:Player|undefined;
   let timeout:number, poll:number;
-  const label=$derived(!d.enabled?'Music settings':d.muted?'Unmute music':'Mute music');
+  let pending=$state(true);
+  const label=$derived(!d.enabled?'Music settings':pending?'Go to music player':d.muted?'Unmute music':'Mute music');
   onMount(()=>{
     try { if(!document.querySelector('dialog[open]') && localStorage.getItem(pref)==='muted'){remember=true;enable(true)} } catch {}
-    return reset;
+    return ()=>{d.prompt=false;reset()};
   });
   function reset(){
     d.progress=0;d.duration=0;d.seek=()=>{};clearInterval(poll);clearTimeout(timeout);
-    player?.destroy(); player=undefined;ready=false;d.playing=false;failed=false;
+    player?.destroy(); player=undefined;pending=true;ready=false;d.playing=false;failed=false;
   }
   function disable(){
     d.enabled=false;remember=false;d.prompt=false;
@@ -25,12 +26,14 @@
   }
   function enable(muted=false){
     d.muted=muted;d.enabled=true;d.prompt=false;
+    if(!muted)tick().then(()=>frame?.scrollIntoView({block:"center"}));
     if(remember)try{localStorage.setItem(pref,'muted')}catch{}
   }
   function toggle(){
     if(!d.enabled){d.prompt=!d.prompt;return}
+    if(pending){frame?.scrollIntoView({block:'center'});return}
     if(!ready||!player)return;
-    if(player.isMuted()){player.unMute();player.playVideo()}else player.mute();
+    if(player.isMuted())player.unMute();else player.mute();
     d.muted=player.isMuted();
   }
   
@@ -38,6 +41,7 @@
     if(!d.enabled)return;
     const id=d.song.video;
     let live=true;
+    let observer:IntersectionObserver|undefined;
     const w=window as Window & {YT?:API;onYouTubeIframeAPIReady?:()=>void};
     async function attach(){
       await tick();
@@ -47,7 +51,15 @@
           if(!live)return;
           clearTimeout(timeout);ready=true;
           if(d.muted)target.mute();else target.unMute();
-          target.playVideo();
+          if(frame){
+            observer=new IntersectionObserver(([entry])=>{
+              if(live && entry.intersectionRatio>0.5){
+                observer?.disconnect();
+                target.playVideo();
+              }
+            },{threshold:[0.51]});
+            observer.observe(frame);
+          }
           d.seek=(ratio)=>{if(live&&d.duration>0){target.seekTo(ratio*d.duration,true);d.progress=ratio}};
           poll=window.setInterval(()=>{
             d.muted=target.isMuted();
@@ -57,6 +69,7 @@
         },
         onStateChange:({data}:{data:number})=>{
           if(!live)return;
+          if(data===1)pending=false;
           d.playing=data===1;
           if(data===0)d.choose(d.index+1);
         },
@@ -74,13 +87,11 @@
         document.head.appendChild(s);
       }
     }
-    return ()=>{live=false;reset()};
+    return ()=>{live=false;observer?.disconnect();reset()};
   });
 </script>
-{#if d.enabled}<div style="height:330px"></div>{/if}
-<div class="sound" style:--sound-web={'url('+base+'/web.svg)'} dir="ltr" lang="en">
   {#if d.enabled}
-    <div class="dock">
+    <div class="dock inline">
       <div class="row">
         <a href={'https://youtu.be/'+d.song.video} target="_blank" rel="noopener">{d.song.title} ↗</a>
         <button aria-label="Next song" onclick={()=>d.choose(d.index+1)}><SkipForward size={17}/></button>
@@ -91,7 +102,9 @@
       {/key}
       {#if failed}<p>Player unavailable? Open the song above.</p>{/if}
     </div>
-  {:else if d.prompt}
+  {/if}
+<div class="sound" style:--sound-web={'url('+base+'/web.svg)'} dir="ltr" lang="en">
+  {#if d.prompt}
     <div class="dock consent">
       <div class="row"><b>{d.song.title}</b><button aria-label="Close" onclick={()=>d.prompt=false}><X/></button></div>
       <p>YouTube receives your IP and device data and may set cookies. <a href={base+'/credits/#part-7'} onclick={()=>d.prompt=false}>Privacy</a></p>
@@ -99,10 +112,10 @@
       <button class="go" onclick={()=>enable()}><Play size={16}/> Enable YouTube &amp; play</button>
     </div>
   {/if}
-  <button class={["switch",{spin:d.playing&&!d.muted}]} title={label} aria-label={label} disabled={d.enabled&&!ready} onclick={toggle}>
+  <button class={["switch",{spin:d.playing&&!d.muted}]} title={label} aria-label={label} onclick={toggle}>
     <span class="peek">{d.song.title}<small>{d.song.artist}</small></span>
     <img src={base+'/spider.svg'} alt=""/>
-    {#if !d.enabled||d.muted}<VolumeX/>{:else}<Volume2/>{/if}
+    {#if d.enabled&&pending}<Disc3/>{:else if !d.enabled||d.muted}<VolumeX/>{:else}<Volume2/>{/if}
   </button>
 </div>
 <style>
@@ -127,6 +140,11 @@
   .consent{padding:10px}
   label,p{display:block;padding:8px}
   .go{padding:10px;background:var(--red);color:white;font-weight:bold;width:100%;justify-content:center}
-  :global(html:has(.sound iframe)){scroll-padding-bottom:330px}
+  .inline{width:100%;box-shadow:none;padding:0 6px 6px;border:0}
+  .inline iframe,.inline .row{max-width:356px;margin:auto}
+  .inline iframe{height:200px}
+  .inline .row a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .inline .row button{flex:none}
+
   @media print{.sound{display:none}}
 </style>

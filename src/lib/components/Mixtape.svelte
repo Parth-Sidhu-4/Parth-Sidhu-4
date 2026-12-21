@@ -2,6 +2,7 @@
   import {base} from '$app/paths';
   import {Disc3,SkipBack,SkipForward,ArrowUpRight,Play} from '@lucide/svelte';
   import {tracks} from '$lib/data/music.json';
+  import Sound from './Sound.svelte';
   import {deck} from '$lib/music.svelte';
   const d=deck();
   const number=(i:number)=>String(i+1).padStart(2,'0');
@@ -57,6 +58,7 @@
         
       </div>
     </div>
+    <div class="playlist">
     <div class="queue">
       {#each tracks as track,i}
         <button aria-pressed={d.index===i} onclick={()=>d.choose(i)}>
@@ -64,6 +66,8 @@
           {#if d.index===i}<img src={base+'/spider.svg'} alt="" />{/if}
         </button>
       {/each}
+    </div>
+    <Sound />
     </div>
   </div>
 </section>
@@ -94,7 +98,8 @@
   small{font:14px/1.2 var(--sans);margin-top:2px}
   .links{font:14px var(--sans)}
   .links>*{padding:8px 0}
-  .queue{display:grid;grid-template-rows:none;grid-auto-rows:1fr}
+  .playlist{min-width:0;display:flex;flex-direction:column}
+  .queue{flex:1;display:grid;grid-template-rows:none;grid-auto-rows:1fr}
   .queue button{display:grid;grid-template-columns:2em 1fr 1.3em;align-items:center;text-align:left;font:clamp(16px,1.35vw,20px) var(--display);padding:5px 3%;min-height:54px;border-bottom:1px solid var(--ink)}
   .queue button:last-child{border:0}
   .queue span{font: .75em var(--mono);color:var(--red)}
