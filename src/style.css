@@ -603,8 +603,13 @@ dialog::backdrop {
 @media (max-width: 800px) {
   .lift {
     top: auto;
-    bottom: 12px;
-    right: 8px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: max(14px, env(safe-area-inset-left));
+    right: auto;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    transform-origin: center;
     background: var(--paper);
     border-radius: 50%;
     border: 2px solid;
