@@ -2,6 +2,7 @@
   import '../../style.css';
   import {base} from '$app/paths';
   import notice from './notice.md?raw';
+  import marks from './marks.json';
   import site from '$lib/data/site.json';
   const lines=notice.split(/\r?\n/).filter(Boolean);
   const sections=lines.filter(s=>s.startsWith('## '));
@@ -33,14 +34,23 @@
       {/if}
     {/each}
   </article>
-  <aside>Marvel <span>Marvel Studios</span> Sony Pictures Animation</aside>
+  <aside aria-label="Studio, label and platform acknowledgements">
+    <div class="slug">Creative credits <small>Independent tribute • No endorsement</small></div>
+    <div class="marks">
+      {#each marks as mark,i}
+        <a title={mark.name} aria-label={mark.name+' logo source'} href={mark.source} target="_blank" rel="noopener"
+          style:background-image={'url('+base+'/credits.webp)'}
+          style:background-position={((i%4)*100/3)+'% '+(Math.floor(i/4)*20)+'%'}></a>
+      {/each}
+    </div>
+  </aside>
   <div class="bar"><a href={base+'/'}>← Back to portfolio</a><a href="#top">Top ↑</a></div>
 </main>
 <style>
   main{max-width:1100px;margin:auto;padding:0 5vw 3rem;overflow-wrap:anywhere}
   article{max-width:76ch;margin:auto;font:19px/1.55 var(--sans)}
-  .bar,aside{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:4px solid;padding:1.2rem 0;font:16px var(--mono)}
-  h1,h2,h3,aside{font:clamp(34px,5vw,68px)/1.14 var(--display);margin:2rem 0 1rem}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:4px solid;padding:1.2rem 0;font:16px var(--mono)}
+  h1,h2,h3,.slug{font:clamp(34px,5vw,68px)/1.14 var(--display);margin:2rem 0 1rem}
   h2{border-top:3px solid var(--ink);padding-top:.8rem;font-size:clamp(26px,3vw,38px);color:var(--red)}
   h3{font-size:24px}
   p{margin:.9rem 0}
@@ -49,6 +59,11 @@
   summary{cursor:pointer}
   details a{display:block}
   a{text-decoration:underline}
-  aside{background:var(--ink);color:var(--paper);text-transform:uppercase;justify-content:center;font-size:clamp(18px,2vw,27px);padding:1rem}
-  span{border-inline:1px solid;padding:0 1rem}
+  aside{margin:3rem 0;border:3px solid;box-shadow:5px 5px var(--red)}
+  .slug{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px;margin:0;background:var(--ink);color:var(--paper);font-size:28px;text-transform:uppercase}
+  small{font:13px var(--mono)}
+  .marks{display:flex;flex-wrap:wrap;justify-content:center;background:radial-gradient(#9a512016 1px, transparent 1px) 0 0/4px 4px}
+  .marks a{width:25%;aspect-ratio:2;background-size:400% 600%;background-repeat:no-repeat;mix-blend-mode:multiply;transform:scale(.78)}
+  .marks a:hover{transform:scale(.88) rotate(-3deg)}
+  @media(max-width:660px){.marks a{width:50%}}
 </style>
