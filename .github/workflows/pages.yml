@@ -8,14 +8,14 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: almanac
   cancel-in-progress: false
 jobs:
-  publish:
+  build:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,5 +30,30 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
+      # Branch-based Pages may still publish the repository root on push.
+      # Let that deployment finish first, without locking the Pages environment.
+      - name: Check for a parallel branch deployment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const deadline = Date.now() + 600000;
+            while (true) {
+              const {data} = await github.rest.actions.listWorkflowRunsForRepo({
+                ...context.repo, head_sha: context.sha, per_page: 100
+              });
+              const branchRun = data.workflow_runs.find(run =>
+                run.path === 'dynamic/pages/pages-build-deployment' && run.status !== 'completed');
+              if (!branchRun) break;
+              if (Date.now() > deadline) throw Error('Branch deployment still pending. Select GitHub Actions in Settings > Pages.');
+              core.info('Waiting for Pages run ' + branchRun.id);
+              await new Promise(resolve => setTimeout(resolve, 8000));
+            }
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@v4
         id: deploy
