@@ -68,6 +68,10 @@ for(const {code} of read('src/lib/data/languages')){
 const music=read('content/music');
 assert(music.tracks.length);
 for(const track of music.tracks){
+  track.color ||= "#ed3636";
+  assert(/^#[a-f0-9]{6}$/i.test(track.color));
+  track.hour ??= -1;
+  assert(Number.isInteger(track.hour) && track.hour>=-1 && track.hour<24);
   assert(track.title.trim()&&track.artist.trim()&&/^[\w-]{11}$/.test(track.video),'Check mixtape title, artist and YouTube video ID');
 }
 write('data/music',music);

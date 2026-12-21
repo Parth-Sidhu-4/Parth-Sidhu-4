@@ -3,47 +3,65 @@
     {
       "title": "Sunflower",
       "artist": "Post Malone & Swae Lee",
-      "video": "ApXoWvfEYVU"
+      "video": "ApXoWvfEYVU",
+      "hour": 5,
+      "color": "#ffcc32"
     },
     {
       "title": "Loser",
       "artist": "Tame Impala",
-      "video": "J1OumHmvtwY"
+      "video": "J1OumHmvtwY",
+      "hour": 23,
+      "color": "#b791fb"
     },
     {
       "title": "Superhero",
       "artist": "Metro Boomin, Future & Chris Brown",
-      "video": "p8_vgoL2c94"
+      "video": "p8_vgoL2c94",
+      "hour": 12,
+      "color": "#76dcff"
     },
     {
       "title": "The End of the World",
       "artist": "Sienna Spiro",
-      "video": "_e2zsZGYQ_g"
+      "video": "_e2zsZGYQ_g",
+      "hour": 2,
+      "color": "#e38bbe"
     },
     {
       "title": "Vailiyaan de Sardaar",
       "artist": "Shashwat Sachdev, Jasmine Sandlas, Token & ellisar",
-      "video": "O1RAUOLTzBc"
+      "video": "O1RAUOLTzBc",
+      "hour": 15,
+      "color": "#ff8a27"
     },
     {
       "title": "Annihilate",
       "artist": "Metro Boomin, Swae Lee, Lil Wayne & Offset",
-      "video": "dsnuu20RSFU"
+      "video": "dsnuu20RSFU",
+      "hour": 20,
+      "color": "#6ee4d6"
     },
     {
       "title": "Venom",
       "artist": "Eminem",
-      "video": "qtLXOKC1SHE"
+      "video": "qtLXOKC1SHE",
+      "hour": 22,
+      "color": "#bbb8e4"
     },
     {
       "title": "Barsaat",
       "artist": "Banjaare",
-      "video": "42r8Stt-30w"
+      "video": "42r8Stt-30w",
+      "hour": 18,
+      "color": "#5ac1fc"
     },
     {
       "title": "Main Hoon",
       "artist": "SANAM",
-      "video": "Gc-2CaudyUM"
+      "video": "Gc-2CaudyUM",
+      "hour": 9,
+      "color": "#ff5656"
     }
   ]
 }

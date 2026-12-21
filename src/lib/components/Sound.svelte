@@ -4,7 +4,7 @@
   import {Volume2,VolumeX,X,Play,SkipForward} from '@lucide/svelte';
   import {deck} from '$lib/music.svelte';
   const d=deck();
-  type Player={mute():void;unMute():void;isMuted():boolean;playVideo():void;destroy():void};
+  type Player={getCurrentTime():number;getDuration():number;seekTo(seconds:number,allow:boolean):void;mute():void;unMute():void;isMuted():boolean;playVideo():void;destroy():void};
   type API={Player:new(el:HTMLIFrameElement,options:object)=>Player};
   const pref='almanac-youtube';
   let remember=$state(false),ready=$state(false),failed=$state(false);
@@ -12,11 +12,11 @@
   let timeout:number, poll:number;
   const label=$derived(!d.enabled?'Music settings':d.muted?'Unmute music':'Mute music');
   onMount(()=>{
-    try { if(localStorage.getItem(pref)==='muted'){remember=true;enable(true)} } catch {}
+    try { if(!document.querySelector('dialog[open]') && localStorage.getItem(pref)==='muted'){remember=true;enable(true)} } catch {}
     return reset;
   });
   function reset(){
-    clearInterval(poll);clearTimeout(timeout);
+    d.progress=0;d.duration=0;d.seek=()=>{};clearInterval(poll);clearTimeout(timeout);
     player?.destroy(); player=undefined;ready=false;d.playing=false;failed=false;
   }
   function disable(){
@@ -48,7 +48,12 @@
           clearTimeout(timeout);ready=true;
           if(d.muted)target.mute();else target.unMute();
           target.playVideo();
-          poll=window.setInterval(()=>{d.muted=target.isMuted()},450);
+          d.seek=(ratio)=>{if(live&&d.duration>0){target.seekTo(ratio*d.duration,true);d.progress=ratio}};
+          poll=window.setInterval(()=>{
+            d.muted=target.isMuted();
+            d.duration=target.getDuration()||0;
+            d.progress=d.duration?Math.min(1,target.getCurrentTime()/d.duration):0;
+          },400);
         },
         onStateChange:({data}:{data:number})=>{
           if(!live)return;
@@ -94,14 +99,26 @@
       <button class="go" onclick={()=>enable()}><Play size={16}/> Enable YouTube &amp; play</button>
     </div>
   {/if}
-  <button class="switch" title={label} aria-label={label} disabled={d.enabled&&!ready} onclick={toggle}>
+  <button class={["switch",{spin:d.playing&&!d.muted}]} title={label} aria-label={label} disabled={d.enabled&&!ready} onclick={toggle}>
+    <span class="peek">{d.song.title}<small>{d.song.artist}</small></span>
+    <img src={base+'/spider.svg'} alt=""/>
     {#if !d.enabled||d.muted}<VolumeX/>{:else}<Volume2/>{/if}
   </button>
 </div>
 <style>
   .sound{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:14px;z-index:15;display:grid;justify-items:end;gap:8px}
   .switch{border:3px solid black;border-radius:50%;width:52px;height:52px;background:radial-gradient(circle,#cf1717 42%,transparent 44%),var(--sound-web) center/cover,#e72122;color:white;display:grid;place-items:center;box-shadow:2px 2px 0 1px var(--paper),4px 4px black}
-  .switch:hover{transform:rotate(-9deg);color:white}
+  .switch{position:relative;background:repeating-radial-gradient(#121212 0 2px,#444 2px 3px);isolation:isolate}
+  .switch img{position:absolute;width:76%;background:var(--red);border-radius:50%;padding:3px}
+  .switch.spin img{animation:rotate 3s linear infinite}
+  .switch :global(svg){position:absolute;bottom:-5px;right:-6px;background:black;padding:3px;border:1px solid white;border-radius:50%}
+  .switch:hover{transform:scale(1.08);color:white}
+  .switch:before{content:'';position:absolute;bottom:100%;height:38px;width:1px;background:currentColor;box-shadow:1px 0 black;pointer-events:none}
+  .dock+.switch:before,.consent+.switch:before{height:10px}
+  @keyframes rotate{to{transform:rotate(360deg)}}
+  .peek{position:absolute;bottom:0;right:62px;padding:8px 12px;background:var(--ink);border-left:4px solid var(--red);width:max-content;max-width:210px;font:bold 16px var(--sans);visibility:hidden}
+  .peek small{display:block;font-weight:400}
+  .switch:hover .peek,.switch:focus-visible .peek{visibility:visible}
   .dock{width:min(320px,calc(100vw - 28px));background:var(--ink);color:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px var(--red);font:16px/1.35 var(--sans)}
   iframe{display:block;width:100%;height:200px;border:none}
   .row,.go{display:flex;align-items:center;gap:8px}

@@ -8,6 +8,16 @@ export class Deck {
   playing = $state(false);
   prompt = $state(false);
   song = $derived(tracks[this.index]);
+  progress=$state(0);
+  duration=$state(0);
+  seek:(ratio:number)=>void=()=>{};
+  pickHour(hour:number){
+    let best=25;
+    tracks.forEach((t,i)=>{
+      const age=(hour-t.hour+24)%24;
+      if(t.hour>=0&&age<best){best=age;this.index=i}
+    });
+  }
   choose(i:number){
     this.index=(i+tracks.length)%tracks.length;
     if(!this.enabled)this.prompt=true;

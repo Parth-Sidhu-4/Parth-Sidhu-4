@@ -8,3 +8,9 @@
 6. Saving to main commits a new version. Check Actions for build errors. Undo mistakes with a revert of the affected commit. The previous site is on backup/netflix-15ad4de.
 
 For local development use Node 22, npm ci and npm run dev. Run npm run check and npm run build:pages before publishing. Edit content/ directly if preferred. The files generated in src/lib/locales and the generated data files are rebuilt on each run.
+
+## Cover and turntable
+
+The first visit to the homepage in a tab opens the cover. Escape enters silently. Shared links with a query or fragment bypass the cover. Opening hours in the Mixtape collection use the visitor’s local clock. The most recent start hour wins, including across midnight. Leave an hour empty to keep a song in the queue without making it an opening track. Choose a six-digit hex colour for each record label.
+
+The player loads after opt-in. Browser playback restrictions may require pressing Play inside YouTube. Drag the tonearm to seek or focus it and use the arrow keys in five-second steps. Home and End jump to the beginning and end.

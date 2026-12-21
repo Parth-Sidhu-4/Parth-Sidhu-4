@@ -352,3 +352,11 @@ content:
       type: string
       required: true
       description: Enter only the 11 characters after youtu.be/ and before any question mark.
+    - name: hour
+      label: Opening hour
+      type: number
+      description: Local start hour from 0 through 23. Leave blank to skip automatic selection.
+    - name: color
+      label: Vinyl label colour
+      type: string
+      description: Six digit hex colour including the leading hash.
