@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {onMount,tick} from 'svelte';
+  import {onMount} from 'svelte';
   import {base} from '$app/paths';
   import {Volume2,VolumeX,ArrowRight,Disc3} from '@lucide/svelte';
   import {deck} from '$lib/music.svelte';
@@ -24,13 +24,7 @@
       d.muted=false;
       d.enabled=true;
     }
-    const finish=async ()=>{
-      gate.close();
-      if(sound){
-        await tick();
-        document.getElementById('mixtape-video')?.scrollIntoView({behavior:'instant',block:'center'});
-      }
-    };
+    const finish=()=>gate.close();
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();
     else setTimeout(finish,490);
   }
@@ -55,7 +49,7 @@
       <button onclick={()=>enter(true)}><Volume2 size={20}/> Enter with sound <ArrowRight size={20}/></button>
       <button onclick={()=>enter(false)}><VolumeX size={18}/> Enter silently</button>
     </div>
-    <p>Sound opens the mixtape. YouTube shares device and IP data and may set cookies. <a href={base+'/credits/#part-7'} target="_blank" rel="noopener">Privacy</a></p>
+    <p>Music starts when the mixtape comes into view. YouTube shares device and IP data and may set cookies. <a href={base+'/credits/#part-7'} target="_blank" rel="noopener">Privacy</a></p>
   </div>
 </dialog>
 <style>

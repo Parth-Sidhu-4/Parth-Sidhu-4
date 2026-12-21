@@ -10,6 +10,7 @@ export class Deck {
   song = $derived(tracks[this.index]);
   progress=$state(0);
   duration=$state(0);
+  disable:()=>void=()=>{};
   seek:(ratio:number)=>void=()=>{};
   pickHour(hour:number){
     let best=25;

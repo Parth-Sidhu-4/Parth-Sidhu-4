@@ -54,6 +54,7 @@
         <button aria-label="Next track" onclick={()=>d.choose(d.index+1)}><SkipForward /></button>
       </div>
       <div class="links">
+        {#if d.enabled}<button onclick={()=>d.disable()}>Disable YouTube</button>{/if}
         <a href={'https://www.youtube.com/watch?v='+d.song.video} target="_blank" rel="noopener">Open on YouTube <ArrowUpRight size={14} /></a>
         
       </div>

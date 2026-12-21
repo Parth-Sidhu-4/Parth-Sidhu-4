@@ -1,7 +1,7 @@
 <script lang="ts">
   import {onMount,tick} from 'svelte';
   import {base} from '$app/paths';
-  import {Pause,Volume2,VolumeX,X,Play,SkipForward} from '@lucide/svelte';
+  import {Pause,Volume2,VolumeX,X,Play} from '@lucide/svelte';
   import {deck} from '$lib/music.svelte';
   const d=deck();
   type Player={getCurrentTime():number;getDuration():number;seekTo(seconds:number,allow:boolean):void;mute():void;unMute():void;isMuted():boolean;pauseVideo():void;playVideo():void;destroy():void};
@@ -21,7 +21,8 @@
   }
   onMount(()=>{
     try { if(!document.querySelector('dialog[open]') && localStorage.getItem(pref)==='muted'){remember=true;enable(true)} } catch {}
-    return ()=>{d.prompt=false;reset()};
+    d.disable=disable;
+    return ()=>{d.disable=()=>{};d.prompt=false;reset()};
   });
   function reset(){
     d.progress=0;d.duration=0;d.seek=()=>{};clearInterval(poll);clearTimeout(timeout);
@@ -104,9 +105,7 @@
         <button class={['transport',{blocked}]} aria-label={d.playing?'Pause song':'Play song'} disabled={!ready} onclick={playback}>
           {#if d.playing}<Pause size={16} fill="currentColor"/>{:else}<Play size={16} fill="currentColor"/>{/if}
         </button>
-        <a href={'https://youtu.be/'+d.song.video} target="_blank" rel="noopener">{failed?"Open on YouTube":blocked?"Tap ▶ to play":d.song.title}</a>
-        <button aria-label="Next song" onclick={()=>d.choose(d.index+1)}><SkipForward size={17}/></button>
-        <button aria-label="Disable YouTube and clear preference" title="Disable YouTube and clear preference" onclick={disable}><X size={20}/></button>
+        {#if failed}<a href={'https://youtu.be/'+d.song.video} target="_blank" rel="noopener">Open on YouTube</a>{/if}
       </div>
       {#key d.song.video}
         <iframe bind:this={frame} title={'YouTube • '+d.song.title} src={'https://www.youtube-nocookie.com/embed/'+d.song.video+'?enablejsapi=1&controls=0&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -153,9 +152,10 @@
   .go{padding:10px;background:var(--red);color:white;font-weight:bold;width:100%;justify-content:center}
   .video{width:100%;padding:0 6px 6px;border:0;box-shadow:none;font-weight:bold}
   .video iframe,.video .row{max-width:356px;margin:auto}
-  .video .row{gap:0}
+  .video .row{justify-content:center;padding:4px 0}
+  .video .row button{width:58px;height:44px}
   .video .transport{color:var(--paper);background:var(--red)}
-  .video .blocked{background:#ffce32;color:black}
+  .video .blocked{outline:2px solid var(--paper);outline-offset:-4px}
   .video .row a{font-size:15px;text-decoration:none;min-width:0}
   .video .row button{flex:none}
   .video iframe{background:black}
