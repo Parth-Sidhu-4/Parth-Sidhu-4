@@ -1,24 +1,51 @@
 <script lang="ts">
   import {onMount,tick} from 'svelte';
   import {base} from '$app/paths';
-  import {Disc3,Volume2,VolumeX,X,Play,SkipForward} from '@lucide/svelte';
+  import {Pause,Volume2,VolumeX,X,Play,SkipForward} from '@lucide/svelte';
   import {deck} from '$lib/music.svelte';
   const d=deck();
-  type Player={getCurrentTime():number;getDuration():number;seekTo(seconds:number,allow:boolean):void;mute():void;unMute():void;isMuted():boolean;playVideo():void;destroy():void};
+  type Player={getCurrentTime():number;getDuration():number;seekTo(seconds:number,allow:boolean):void;mute():void;unMute():void;isMuted():boolean;pauseVideo():void;playVideo():void;destroy():void};
   type API={Player:new(el:HTMLIFrameElement,options:object)=>Player};
   const pref='almanac-youtube';
   let remember=$state(false),ready=$state(false),failed=$state(false);
   let frame=$state<HTMLIFrameElement>(), player:Player|undefined;
   let timeout:number, poll:number;
-  let pending=$state(true);
-  const label=$derived(!d.enabled?'Music settings':pending?'Go to music player':d.muted?'Unmute music':'Mute music');
+  let blocked=$state(false);
+  let position=$state('');
+  const label=$derived(!d.enabled?'Music settings':d.muted?'Unmute music':'Mute music');
+
+  // Keep the same iframe mounted so scrolling never reloads the song.
+  $effect(()=>{
+    const slot=d.slot;
+    if(!slot||!d.enabled){position='';return}
+    function place(){
+      if(!slot)return;
+      const r=slot.getBoundingClientRect();
+      const width=Math.min(356,r.width-12);
+      position=r.top>=4 && r.bottom<=innerHeight-4
+        ? 'left:'+(r.left+(r.width-width)/2)+'px;top:'+(r.top+3)+'px;width:'+width+'px;bottom:auto;right:auto'
+        : '';
+    }
+    const resize=new ResizeObserver(place);
+    resize.observe(document.body);
+    resize.observe(slot);
+    window.addEventListener('scroll',place,{passive:true});
+    window.addEventListener('resize',place);
+    place();
+    return ()=>{resize.disconnect();window.removeEventListener('scroll',place);window.removeEventListener('resize',place)};
+  });
+  function playback(){
+    if(!player||!ready)return;
+    if(d.playing)player.pauseVideo();
+    else {blocked=false;player.playVideo()}
+  }
   onMount(()=>{
     try { if(!document.querySelector('dialog[open]') && localStorage.getItem(pref)==='muted'){remember=true;enable(true)} } catch {}
     return ()=>{d.prompt=false;reset()};
   });
   function reset(){
     d.progress=0;d.duration=0;d.seek=()=>{};clearInterval(poll);clearTimeout(timeout);
-    player?.destroy(); player=undefined;pending=true;ready=false;d.playing=false;failed=false;
+    player?.destroy(); player=undefined;blocked=false;ready=false;d.playing=false;failed=false;
   }
   function disable(){
     d.enabled=false;remember=false;d.prompt=false;
@@ -26,15 +53,14 @@
   }
   function enable(muted=false){
     d.muted=muted;d.enabled=true;d.prompt=false;
-    if(!muted)tick().then(()=>frame?.scrollIntoView({block:"center"}));
+
     if(remember)try{localStorage.setItem(pref,'muted')}catch{}
   }
   function toggle(){
     if(!d.enabled){d.prompt=!d.prompt;return}
-    if(pending){frame?.scrollIntoView({block:'center'});return}
-    if(!ready||!player)return;
-    if(player.isMuted())player.unMute();else player.mute();
-    d.muted=player.isMuted();
+
+    d.muted=!d.muted;
+    if(ready&&player){if(d.muted)player.mute();else player.unMute()}
   }
   
   $effect(()=>{
@@ -69,10 +95,11 @@
         },
         onStateChange:({data}:{data:number})=>{
           if(!live)return;
-          if(data===1)pending=false;
+          if(data===1)blocked=false;
           d.playing=data===1;
           if(data===0)d.choose(d.index+1);
         },
+        onAutoplayBlocked:()=>{if(live)blocked=true},
         onError:()=>{if(live)failed=true}
       }});
     }
@@ -91,16 +118,19 @@
   });
 </script>
   {#if d.enabled}
-    <div class="dock inline">
+    <div class={['dock','video',{docked:!!position}]} style={position} dir="ltr" lang="en">
       <div class="row">
-        <a href={'https://youtu.be/'+d.song.video} target="_blank" rel="noopener">{d.song.title} ↗</a>
+        <button class={['transport',{blocked}]} aria-label={d.playing?'Pause song':'Play song'} disabled={!ready} onclick={playback}>
+          {#if d.playing}<Pause size={16} fill="currentColor"/>{:else}<Play size={16} fill="currentColor"/>{/if}
+        </button>
+        <a href={'https://youtu.be/'+d.song.video} target="_blank" rel="noopener">{failed?"Open on YouTube":blocked?"Tap ▶ to play":d.song.title}</a>
         <button aria-label="Next song" onclick={()=>d.choose(d.index+1)}><SkipForward size={17}/></button>
         <button aria-label="Disable YouTube and clear preference" title="Disable YouTube and clear preference" onclick={disable}><X size={20}/></button>
       </div>
       {#key d.song.video}
-        <iframe bind:this={frame} title={'YouTube • '+d.song.title} src={'https://www.youtube-nocookie.com/embed/'+d.song.video+'?enablejsapi=1&playsinline=1&origin='+encodeURIComponent(location.origin)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <iframe bind:this={frame} title={'YouTube • '+d.song.title} src={'https://www.youtube-nocookie.com/embed/'+d.song.video+'?enablejsapi=1&controls=0&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       {/key}
-      {#if failed}<p>Player unavailable? Open the song above.</p>{/if}
+
     </div>
   {/if}
 <div class="sound" style:--sound-web={'url('+base+'/web.svg)'} dir="ltr" lang="en">
@@ -115,7 +145,7 @@
   <button class={["switch",{spin:d.playing&&!d.muted}]} title={label} aria-label={label} onclick={toggle}>
     <span class="peek">{d.song.title}<small>{d.song.artist}</small></span>
     <img src={base+'/spider.svg'} alt=""/>
-    {#if d.enabled&&pending}<Disc3/>{:else if !d.enabled||d.muted}<VolumeX/>{:else}<Volume2/>{/if}
+    {#if !d.enabled||d.muted}<VolumeX/>{:else}<Volume2/>{/if}
   </button>
 </div>
 <style>
@@ -140,11 +170,19 @@
   .consent{padding:10px}
   label,p{display:block;padding:8px}
   .go{padding:10px;background:var(--red);color:white;font-weight:bold;width:100%;justify-content:center}
-  .inline{width:100%;box-shadow:none;padding:0 6px 6px;border:0}
-  .inline iframe,.inline .row{max-width:356px;margin:auto}
-  .inline iframe{height:200px}
-  .inline .row a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .inline .row button{flex:none}
+  .video{position:fixed;z-index:18;right:max(12px,env(safe-area-inset-right));bottom:max(80px,calc(env(safe-area-inset-bottom) + 66px));width:min(304px,calc(100vw - 24px));font-weight:bold;box-shadow:3px 3px var(--red),0 6px 24px #0004}
+  .video.docked{box-shadow:none}
+  .video .row{gap:0}
+  .video .transport{color:var(--paper);background:var(--red)}
+  .video .blocked{background:#ffce32;color:black}
+  .video .row a{font-size:15px;text-decoration:none;min-width:0}
+  .video .row button{flex:none}
+  .video iframe{background:black}
+  @media(max-width:600px){.video:not(.docked){width:min(236px,calc(100vw - 26px))}}
+  @media(max-height:350px){.video:not(.docked){bottom:5px;right:80px;width:220px}}
+  @media print{.video{display:none}}
+  .video .row a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 
   @media print{.sound{display:none}}
 </style>

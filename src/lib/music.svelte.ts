@@ -2,6 +2,7 @@ import {getContext} from 'svelte';
 import {tracks} from './data/music.json';
 
 export class Deck {
+  slot=$state<HTMLElement>();
   index = $state(0);
   enabled = $state(false);
   muted = $state(false);

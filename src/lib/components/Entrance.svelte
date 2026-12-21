@@ -19,10 +19,13 @@
       sessionStorage.setItem('issue-open','1');
       if(!sound)localStorage.removeItem('almanac-youtube');
     }catch{}
-    const finish=()=>{
+    if(sound){
       gate.close();
-      if(sound){d.muted=false;d.enabled=true}
-    };
+      gate.show();
+      d.muted=false;
+      d.enabled=true;
+    }
+    const finish=()=>gate.close();
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();
     else setTimeout(finish,490);
   }
@@ -47,7 +50,7 @@
       <button onclick={()=>enter(true)}><Volume2 size={20}/> Enter with sound <ArrowRight size={20}/></button>
       <button onclick={()=>enter(false)}><VolumeX size={18}/> Enter silently</button>
     </div>
-    <p>Music starts at the mixtape. Enabling YouTube shares device and IP data and may set cookies. <a href={base+'/credits/#part-7'} target="_blank" rel="noopener">Privacy</a></p>
+    <p>Sound starts with YouTube. Enabling it shares device and IP data and may set cookies. <a href={base+'/credits/#part-7'} target="_blank" rel="noopener">Privacy</a></p>
   </div>
 </dialog>
 <style>
@@ -77,7 +80,7 @@
   p{margin-top:3cqw;font:clamp(12px,2.9cqw,14px)/1.25 var(--sans)}
   a{text-decoration:underline}
   .opening .book{animation:turn .49s ease-in forwards}
-  .opening{animation:fade .49s forwards}
+  .opening{z-index:16;pointer-events:none;animation:fade .49s forwards}
   .opening::backdrop{background:transparent}
   @keyframes turn{30%{transform:rotate(0) scale(1.04);filter:drop-shadow(6px 0 cyan) drop-shadow(-6px 0 #f08)}100%{transform:rotateY(-105deg)}}
   @keyframes fade{60%{opacity:1}100%{opacity:0}}
