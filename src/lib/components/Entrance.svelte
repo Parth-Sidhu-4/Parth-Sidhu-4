@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {onMount} from 'svelte';
+  import {onMount,tick} from 'svelte';
   import {base} from '$app/paths';
   import {Volume2,VolumeX,ArrowRight,Disc3} from '@lucide/svelte';
   import {deck} from '$lib/music.svelte';
@@ -20,12 +20,17 @@
       if(!sound)localStorage.removeItem('almanac-youtube');
     }catch{}
     if(sound){
-      gate.close();
-      gate.show();
+
       d.muted=false;
       d.enabled=true;
     }
-    const finish=()=>gate.close();
+    const finish=async ()=>{
+      gate.close();
+      if(sound){
+        await tick();
+        document.getElementById('mixtape-video')?.scrollIntoView({behavior:'instant',block:'center'});
+      }
+    };
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();
     else setTimeout(finish,490);
   }
@@ -50,7 +55,7 @@
       <button onclick={()=>enter(true)}><Volume2 size={20}/> Enter with sound <ArrowRight size={20}/></button>
       <button onclick={()=>enter(false)}><VolumeX size={18}/> Enter silently</button>
     </div>
-    <p>Sound starts with YouTube. Enabling it shares device and IP data and may set cookies. <a href={base+'/credits/#part-7'} target="_blank" rel="noopener">Privacy</a></p>
+    <p>Sound opens the mixtape. YouTube shares device and IP data and may set cookies. <a href={base+'/credits/#part-7'} target="_blank" rel="noopener">Privacy</a></p>
   </div>
 </dialog>
 <style>

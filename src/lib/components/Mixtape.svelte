@@ -2,7 +2,7 @@
   import {base} from '$app/paths';
   import {Disc3,SkipBack,SkipForward,ArrowUpRight,Play} from '@lucide/svelte';
   import {tracks} from '$lib/data/music.json';
-
+  import Sound from './Sound.svelte';
   import {deck} from '$lib/music.svelte';
   const d=deck();
   const number=(i:number)=>String(i+1).padStart(2,'0');
@@ -67,7 +67,7 @@
         </button>
       {/each}
     </div>
-    {#if d.enabled}<div class="socket" bind:this={d.slot}></div>{/if}
+    <Sound />
     </div>
   </div>
 </section>
@@ -98,7 +98,6 @@
   small{font:14px/1.2 var(--sans);margin-top:2px}
   .links{font:14px var(--sans)}
   .links>*{padding:8px 0}
-  .socket{height:250px;background:var(--ink)}
   .playlist{min-width:0;display:flex;flex-direction:column}
   .queue{flex:1;display:grid;grid-template-rows:none;grid-auto-rows:1fr}
   .queue button{display:grid;grid-template-columns:2em 1fr 1.3em;align-items:center;text-align:left;font:clamp(16px,1.35vw,20px) var(--display);padding:5px 3%;min-height:54px;border-bottom:1px solid var(--ink)}

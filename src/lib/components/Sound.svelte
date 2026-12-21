@@ -11,29 +11,9 @@
   let frame=$state<HTMLIFrameElement>(), player:Player|undefined;
   let timeout:number, poll:number;
   let blocked=$state(false);
-  let position=$state('');
+
   const label=$derived(!d.enabled?'Music settings':d.muted?'Unmute music':'Mute music');
 
-  // Keep the same iframe mounted so scrolling never reloads the song.
-  $effect(()=>{
-    const slot=d.slot;
-    if(!slot||!d.enabled){position='';return}
-    function place(){
-      if(!slot)return;
-      const r=slot.getBoundingClientRect();
-      const width=Math.min(356,r.width-12);
-      position=r.top>=4 && r.bottom<=innerHeight-4
-        ? 'left:'+(r.left+(r.width-width)/2)+'px;top:'+(r.top+3)+'px;width:'+width+'px;bottom:auto;right:auto'
-        : '';
-    }
-    const resize=new ResizeObserver(place);
-    resize.observe(document.body);
-    resize.observe(slot);
-    window.addEventListener('scroll',place,{passive:true});
-    window.addEventListener('resize',place);
-    place();
-    return ()=>{resize.disconnect();window.removeEventListener('scroll',place);window.removeEventListener('resize',place)};
-  });
   function playback(){
     if(!player||!ready)return;
     if(d.playing)player.pauseVideo();
@@ -54,6 +34,7 @@
   function enable(muted=false){
     d.muted=muted;d.enabled=true;d.prompt=false;
 
+    if(!muted)tick().then(()=>frame?.scrollIntoView({block:'center'}));
     if(remember)try{localStorage.setItem(pref,'muted')}catch{}
   }
   function toggle(){
@@ -118,7 +99,7 @@
   });
 </script>
   {#if d.enabled}
-    <div class={['dock','video',{docked:!!position}]} style={position} dir="ltr" lang="en">
+    <div class="dock video" id="mixtape-video" dir="ltr" lang="en">
       <div class="row">
         <button class={['transport',{blocked}]} aria-label={d.playing?'Pause song':'Play song'} disabled={!ready} onclick={playback}>
           {#if d.playing}<Pause size={16} fill="currentColor"/>{:else}<Play size={16} fill="currentColor"/>{/if}
@@ -170,16 +151,14 @@
   .consent{padding:10px}
   label,p{display:block;padding:8px}
   .go{padding:10px;background:var(--red);color:white;font-weight:bold;width:100%;justify-content:center}
-  .video{position:fixed;z-index:18;right:max(12px,env(safe-area-inset-right));bottom:max(80px,calc(env(safe-area-inset-bottom) + 66px));width:min(304px,calc(100vw - 24px));font-weight:bold;box-shadow:3px 3px var(--red),0 6px 24px #0004}
-  .video.docked{box-shadow:none}
+  .video{width:100%;padding:0 6px 6px;border:0;box-shadow:none;font-weight:bold}
+  .video iframe,.video .row{max-width:356px;margin:auto}
   .video .row{gap:0}
   .video .transport{color:var(--paper);background:var(--red)}
   .video .blocked{background:#ffce32;color:black}
   .video .row a{font-size:15px;text-decoration:none;min-width:0}
   .video .row button{flex:none}
   .video iframe{background:black}
-  @media(max-width:600px){.video:not(.docked){width:min(236px,calc(100vw - 26px))}}
-  @media(max-height:350px){.video:not(.docked){bottom:5px;right:80px;width:220px}}
   @media print{.video{display:none}}
   .video .row a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
