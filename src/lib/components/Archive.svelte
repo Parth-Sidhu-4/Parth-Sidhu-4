@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { ArrowUpRight, ChevronLeft, ChevronRight, Folder } from '@lucide/svelte';
+  import { ArrowUpRight, ChevronLeft, ChevronRight, Folder, Pause, Play } from '@lucide/svelte';
   import { projects, type Dictionary } from '$lib/catalog';
+  import { onMount } from 'svelte';
   import Plate from './Plate.svelte';
   let { t, locale, open }: { t: Dictionary; locale: string; open: (id: string) => void } = $props();
   let start = $state(0),
@@ -10,14 +11,58 @@
   const last = $derived(projects.length - count);
   const w = $derived(1000/Math.max(1,last));
   const pos = $derived(Math.min(start, last));
+  let section: HTMLElement;
+  let paused = $state(false);
+  let inView = $state(false);
+  let holding = $state(false);
+  let manual = $state(false);
+  let revision = $state(0);
+  onMount(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const preference = () => { paused = motion.matches; };
+    preference();
+    motion.addEventListener('change', preference);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .35;
+    }, {threshold: [0, .35]});
+    observer.observe(section);
+    const release = () => { holding = false; };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener('change', preference);
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('pointercancel', release);
+    };
+  });
+  $effect(() => {
+    if (expanded || !last || paused || !inView || holding) return;
+    // Restart the countdown even if a slider drag ends on the current project.
+    void revision;
+    const interval = window.setInterval(() => {
+      if ((matchMedia("(hover: hover)").matches && section.querySelector(".panels:hover, .silk:hover")) ||
+          document.hidden || document.querySelector('dialog[open]') ||
+          section.querySelector(':focus-visible') || section.querySelector('.panel:focus')) return;
+      manual = false;
+      start = (pos + 1) % (last + 1);
+    }, manual ? 8000 : 4500);
+    return () => clearInterval(interval);
+  });
+  function select(index:number) {
+    start=index;
+    manual=true;
+    revision++;
+  }
   let x = 0,
     y = 0;
   function step(delta: number) {
-    start = (pos + delta + last + 1) % (last + 1);
+    select((pos + delta + last + 1) % (last + 1));
   }
 </script>
 
-<section class="block" id="projects" bind:clientWidth={width}>
+<div class="block" id="projects" role="region" aria-label={t.files} bind:clientWidth={width} bind:this={section}
+  onpointerdown={()=>holding=true}>
   <div class="heading">
     <h2><Folder fill="currentColor" />{t.files}</h2>
     <div class="controls" dir="ltr">
@@ -63,7 +108,7 @@
     {/each}
   </div>
   {#if !expanded && last>0}<div class="thread" dir="ltr">
-      <span aria-live="polite">{String(pos + 1).padStart(2, '0')}</span>
+      <span aria-live={manual ? "polite" : "off"}>{String(pos + 1).padStart(2, '0')}</span>
       <div class="silk">
         <svg viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 18H1000" stroke="currentColor" fill="none" stroke-width="2" />
@@ -76,18 +121,26 @@
           {/each}
           {#each Array(last + 1) as _, i}<circle cx={(1000 * i) / last} cy="18" r="4" />{/each}
         </svg>
+        <div class="track" aria-hidden="true">
+          <span class={['rider',{holding}]} style:left={pos/last*100+'%'}></span>
+        </div>
         <input
           aria-label="Slide projects"
           type="range"
           min="0"
           max={last}
           value={pos}
-          oninput={(e) => (start = e.currentTarget.valueAsNumber)}
+          oninput={(e) => select(e.currentTarget.valueAsNumber)}
         />
       </div>
       <span>{projects.length}</span>
+      <button class="cycle" aria-label={paused ? 'Resume project rotation' : 'Pause project rotation'}
+        title={paused ? 'Resume project rotation' : 'Pause project rotation'}
+        onclick={()=>{paused=!paused;manual=false}}>
+        {#if paused}<Play size={16} fill="currentColor"/>{:else}<Pause size={16} fill="currentColor"/>{/if}
+      </button>
     </div>{/if}
-</section>
+</div>
 
 <style>
   .controls,
@@ -207,6 +260,18 @@
     height: 36px;
     overflow: visible;
   }
+  .track {position:absolute;inset:5px 17px;pointer-events:none}
+  .rider {
+    position:absolute;
+    width:34px;
+    height:34px;
+    transform:translateX(-50%);
+    background:var(--spider) center/contain no-repeat;
+    transition:left .4s cubic-bezier(.2,.75,.2,1);
+  }
+  .rider.holding {transition:none}
+  .cycle {display:grid;place-items:center;width:40px;height:40px;border:1.5px solid}
+  .cycle:hover {color:var(--red)}
   input {
     appearance: none;
     background: transparent;
@@ -222,12 +287,12 @@
   }
   input::-webkit-slider-thumb {
     appearance: none;
-    background: var(--spider) center/contain no-repeat;
+    background: transparent;
     width: 34px;
     height: 34px;
   }
   input::-moz-range-thumb {
-    background: var(--spider) center/contain no-repeat;
+    background: transparent;
     width: 34px;
     height: 34px;
     border: 0;
