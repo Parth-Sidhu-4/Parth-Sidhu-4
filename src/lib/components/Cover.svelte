@@ -19,6 +19,34 @@
   const returning = $derived(phase === 'closing');
   const incoming = $derived(base + (returning ? '/images/cover.webp' : '/images/unmasked.webp'));
   const outgoing = $derived(base + (returning ? '/images/unmasked.webp' : '/images/cover.webp'));
+  // Anchor small print offsets to the silhouette, glasses and jaw, clear of the eyes.
+  const edges = [[241,94],[279,50],[236,183],[277,210],[340,152],[442,124],
+    [492,153],[545,184],[575,236],[622,198],[656,120],[524,61],[386,75],
+    [284,310],[347,345],[468,318],[533,280],[401,196],[593,40]];
+  const random = (n:number) => Math.floor(Math.random()*n);
+  function flecks() {
+    const pool = edges.slice();
+    return Array.from({length:3+random(3)}, () => {
+      const [cx,cy] = pool.splice(random(pool.length),1)[0];
+      const x=cx+random(19)-9, y=cy+random(21)-10;
+      const w=14+random(32), h=3+random(7);
+      const dx=(random(2)?1:-1)*(3+random(6));
+      return {x,y,w,h,dx,dy:random(5)-2,ink:['#9e3cff','#bcff38','#00eaff'][random(3)]};
+    });
+  }
+  let chips=$state.raw<ReturnType<typeof flecks>>([]);
+  $effect(()=>{
+    if(phase!=='portrait')return;
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    let next:ReturnType<typeof setTimeout>;
+    function refresh(){
+      if(motion.matches)return;
+      chips=flecks();
+      next=setTimeout(refresh,90+random(100));
+    }
+    refresh();
+    return ()=>{clearTimeout(next);chips=[]};
+  });
   let timer: ReturnType<typeof setTimeout>;
   function reveal() {
     if (phase !== 'mask') return;
@@ -70,6 +98,7 @@
           />
         </clipPath>
         <defs>
+          <image id="portraitInk" href={base + '/images/unmasked.webp'} x="-499" y="-72" width="1536" height="1024" />
           <pattern id="screenDots" width="6" height="6" patternUnits="userSpaceOnUse">
             <circle cx="2" cy="2" r="1.6" fill="#160f29"/>
           </pattern>
@@ -98,14 +127,20 @@
           </filter>
         </defs>
         <g clip-path="url(#heroPortrait)">
-          <image
-            class="portrait-reveal"
-            href={base + '/images/unmasked.webp'}
-            x="-499"
-            y="-72"
-            width="1536"
-            height="1024"
-          />
+          <use class="portrait-reveal" href="#portraitInk" />
+          {#if phase === 'portrait'}
+            <g class="micro" aria-hidden="true" pointer-events="none">
+              {#each chips as chip}
+                <g transform={`translate(${chip.x} ${chip.y})`}>
+                  <svg width={chip.w} height={chip.h} overflow="hidden">
+                    <use href="#portraitInk" x={chip.dx-chip.x} y={chip.dy-chip.y} opacity=".86" />
+                    <path d={`M0 0H${chip.w}v2H0Z M${chip.w/3} 2h4v${chip.h-2}h-4Z`} fill={chip.ink} opacity=".78"/>
+                  </svg>
+                  <rect x={chip.w+3} y={chip.dy} width="4" height="3" fill={chip.ink} opacity=".72"/>
+                </g>
+              {/each}
+            </g>
+          {/if}
           {#if phase === 'opening' || phase === 'closing'}
             <g class="fracture" aria-hidden="true">
               <g clip-path="url(#violetCuts)">
@@ -380,7 +415,7 @@
     padding: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .fracture {
+    .micro, .fracture {
       display: none;
     }
   }
