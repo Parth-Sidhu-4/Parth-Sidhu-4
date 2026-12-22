@@ -27,3 +27,14 @@ export const nav = [
 ];
 export const email = socials.find((x) => x.url.startsWith('mailto:'))!.url.slice(7);
 export function textOf(item: Work) {return item.body;}
+
+// Comic titles belong only to the English homepage, never the résumé or nav.
+const comicTitles = {
+  files: 'Multiverse Lab',
+  experience_heading: 'Field Missions',
+  education_heading: 'Origin story',
+  skills_heading: 'Web of Powers',
+};
+export function sectionTitle(t: Dictionary, locale: string, key: keyof typeof comicTitles) {
+  return locale === 'en' ? comicTitles[key] + ' - ' + t[key] : t[key];
+}

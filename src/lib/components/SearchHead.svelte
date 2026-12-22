@@ -6,13 +6,13 @@
   const canonical = $derived(writing ? site.home + 'writing/' : site.home);
   const title = $derived(writing ? site.writingTitle : site.title);
   const description = $derived(writing ? site.writingDescription : site.description);
-  const image = site.home + 'images/parth.webp';
+  const preview = site.home + 'images/almanac-share.png';
   const person = {
     '@type': 'Person',
     '@id': site.home + '#parth-sidhu',
     name: site.name,
     url: site.home,
-    image,
+    image: site.home + 'images/parth.webp',
     sameAs: socials.filter(({ name }) => ['LinkedIn', 'GitHub'].includes(name)).map(({ url }) => url),
     affiliation: { '@type': 'CollegeOrUniversity', name: 'Gati Shakti Vishwavidyalaya' },
     knowsAbout: ['Wireless communications', '5G NR', 'Beamforming', 'Machine learning']
@@ -37,8 +37,13 @@
   <meta property="og:type" content={writing ? 'website' : 'profile'} />
   <meta property="og:url" content={canonical} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={image} />
-  <meta property="og:image:alt" content={site.name} />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content={preview} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Parth’s Almanac" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={preview} />
+  <meta name="twitter:image:alt" content="Parth’s Almanac" />
   {@html '<script type="application/ld+json">' + JSON.stringify(schema).replaceAll('<', '\\u003c') + '</script>'}
 </svelte:head>

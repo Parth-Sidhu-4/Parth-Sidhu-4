@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Chapter from '$lib/components/Chapter.svelte';
   import Install from '$lib/components/Install.svelte';
   import { deck } from '$lib/music.svelte';
   const soundtrack = deck();
@@ -213,11 +212,10 @@
     {:else}
       <Cover {t} {locale} {open} />
       <Archive {t} {locale} {open} />
-      <Trail {t} />
+      <Trail {t} {locale} />
       <SkillWeb {t} {locale} {open} />
       <Mixtape />
       <section class="block" id="contact">
-        <Chapter name="portal" />
         <div class="heading">
           <h2><Mail />{t.nav_connect}</h2>
           <a class="line-link" href={href('index')}>{t.nav_home}<ArrowUp /></a>

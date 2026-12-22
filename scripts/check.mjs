@@ -51,7 +51,7 @@ for (const {icon} of json('data/socials')) assert(existsSync('static'+icon));
 
 for (const { code } of langs) {
   const ui = JSON.parse(read('content/interface/' + code + '.json', 'utf8'));
-  for (const key of ['lab', 'missions', 'origin', 'powers', 'portal', 'install', 'ios_install', 'earth', 'enter', 'shimla', 'music_notice', 'privacy', 'language', 'mute', 'unmute', 'play', 'pause']) {
+  for (const key of ['files', 'experience_heading', 'education_heading', 'skills_heading', 'install', 'ios_install', 'earth', 'enter', 'shimla', 'music_notice', 'privacy', 'language', 'mute', 'unmute', 'play', 'pause']) {
     assert.ok(ui[key]?.trim(), code + ' missing ' + key);
   }
   assert.match(ui.earth, /1218/);

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Chapter from '$lib/components/Chapter.svelte';
+  import { sectionTitle } from '$lib/catalog';
   import { ArrowUpRight, ChevronLeft, ChevronRight, Folder, Pause, Play } from '@lucide/svelte';
   import { projects, type Dictionary } from '$lib/catalog';
   import { onMount } from 'svelte';
@@ -62,11 +62,10 @@
   }
 </script>
 
-<div class="block" id="projects" role="region" aria-label={t.files} bind:clientWidth={width} bind:this={section}
+<div class="block" id="projects" role="region" aria-label={sectionTitle(t, locale, 'files')} bind:clientWidth={width} bind:this={section}
   onpointerdown={()=>holding=true}>
-  <Chapter name="lab" />
   <div class="heading">
-    <h2><Folder fill="currentColor" />{t.files}</h2>
+    <h2><Folder fill="currentColor" />{sectionTitle(t, locale, 'files')}</h2>
     <div class="controls" dir="ltr">
       <button class="line-link" aria-expanded={expanded} onclick={() => (expanded = !expanded)}>
         {expanded ? t.less : t.all}
@@ -314,6 +313,7 @@
       width: 34px;
       height: 36px;
     }
+    .controls { margin-inline-start: auto; }
     .heading {
       gap: 6px;
       flex-wrap: wrap;

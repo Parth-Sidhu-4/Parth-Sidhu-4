@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Chapter from '$lib/components/Chapter.svelte';
+  import { sectionTitle } from '$lib/catalog';
   import { base } from '$app/paths';
   import { experience, schools, type Dictionary } from '$lib/catalog';
   import {
@@ -8,7 +8,7 @@
     ChevronLeft,
     ChevronRight,
   } from '@lucide/svelte';
-  let { t }: { t: Dictionary } = $props();
+  let { t, locale }: { t: Dictionary; locale: string } = $props();
   import {orgs,logos} from '$lib/catalog';
   const logo=(id:string)=>base+(logos as Record<string,string>)[id];
   let indices = $state([0, 0]);
@@ -24,10 +24,9 @@
   <div class="dual">
     {#each [orgs, schools] as group, g}
       <div class="trail">
-        <Chapter name={g ? 'origin' : 'missions'} />
         <h2>
-          {#if g}<GraduationCap />{t.education_heading}{:else}<BriefcaseBusiness
-            />{t.experience_heading}{/if}
+          {#if g}<GraduationCap />{sectionTitle(t, locale, 'education_heading')}{:else}<BriefcaseBusiness
+            />{sectionTitle(t, locale, 'experience_heading')}{/if}
         </h2>
         <div class="badges" dir="ltr">
           <svg
