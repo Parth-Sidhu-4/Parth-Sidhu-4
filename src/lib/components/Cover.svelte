@@ -201,7 +201,7 @@
     <p class="bio">{t.lead}</p>
   </div>
   <section class="about" aria-labelledby="about-heading" dir="auto">
-    <img src={base + t.photo} alt="Parth Sidhu" />
+    <div class="portrait-frame"><img src={base + t.photo} alt="Parth Sidhu" /></div>
     <div class="copy">
       <h2 id="about-heading">{t.about_me_heading}</h2>
       <p><em>{t.about_opening}</em></p>
@@ -437,14 +437,21 @@
     padding: 1.6cqw 0 0;
     border-top: 2px solid;
   }
-  .about img {
+  .portrait-frame {
     width: 100%;
     aspect-ratio: 1;
-    object-fit: cover;
+    overflow: hidden;
     border: 3px solid;
     box-shadow: 5px 5px var(--red);
     transform: rotate(-3deg);
     background: var(--paper);
+  }
+  .portrait-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.68) brightness(1.09);
   }
   .about p {
     font: 400 clamp(17px, 1.34cqw, 23px)/1.38 var(--sans);
@@ -478,7 +485,7 @@
     .about {
       display: block;
     }
-    .about img {
+    .portrait-frame {
       float: inline-start;
       width: 26%;
       margin: 4px 0 14px;
