@@ -58,5 +58,7 @@
   "article": "Article",
   "menu": "Menu",
   "top": "Retour en haut",
-  "credits_privacy": "Crédits et confidentialité"
+  "credits_privacy": "Crédits et confidentialité",
+  "skill_cat6_name": "Télécommunications et traitement du signal",
+  "skill_cat7_name": "Recherche opérationnelle et analyse de données"
 }

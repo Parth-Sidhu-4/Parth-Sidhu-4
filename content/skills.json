@@ -1,7 +1,9 @@
 {
-  "group1": "Python, C++ (Intermediate); JavaScript, HTML/CSS, Java, Svelte (Basic)",
-  "group2": "Microcontrollers (ESP32), TinyML, Edge Computing, ROS2, Cadence Virtuoso, AutoCAD, Edge Impulse, Tkinter",
-  "group3": "TensorFlow, Keras, OpenCV, LightGBM, XGBoost, GAN, RAG, Neural Surrogates",
-  "group4": "FastAPI, REST APIs, Supabase, Docker, GitHub Actions (CI/CD), Firebase, Git/GitHub",
-  "group5": "Claude Code, Codex, Antigravity"
+  "group1": "Python, C++ (Intermediate), C, MATLAB, TypeScript, JavaScript, HTML/CSS, Java, Svelte (Basic), SvelteKit, Tkinter",
+  "group2": "ESP32-CAM, TinyML, Edge Computing, Edge Impulse, Cadence Virtuoso, AutoCAD",
+  "group3": "TensorFlow, Keras, PyTorch, OpenCV, LightGBM, XGBoost, CNNs, LSTM/BiLSTM, GANs, RAG, Neural Surrogates",
+  "group4": "FastAPI, REST APIs, Supabase, pgvector, Docker, GitHub Actions (CI/CD), Firebase, Firestore, Git/GitHub",
+  "group5": "Claude Code, Codex, Antigravity",
+  "group6": "Communication Systems, 5G NR, MIMO, Adaptive Beamforming, MUSIC, MVDR, LCMV, Signal Processing",
+  "group7": "Operations Research, MILP, Gurobi, Genetic Algorithms, Simulated Annealing, Power BI, DAX, Streamlit"
 }

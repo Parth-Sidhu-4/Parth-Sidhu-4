@@ -31,7 +31,11 @@ write('data/writing',list('writing').map(w=>{
   return {...w,image:asset(w.image),abstract:w.abstract||''};
 }));
 const skills=read('content/skills');
-write('data/skills',Array.from({length:5},(_,i)=>skills['group'+(i+1)]));
+write('data/skills',Object.keys(skills).map((_,i)=>{
+  const group=skills['group'+(i+1)];
+  assert(group?.trim(), 'Missing skill group '+(i+1));
+  return group;
+}));
 const links=read('content/socials').links;
 assert(links.some(l=>l.name==='Email'));
 write('data/socials',links.map(l=>{

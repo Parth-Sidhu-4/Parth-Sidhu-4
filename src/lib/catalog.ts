@@ -17,7 +17,7 @@ export async function loadLocale(code: string): Promise<Dictionary> {
 }
 import history from './data/history.json';
 export const {experience,schools,orgs,logos}=history;
-export const study = ['java', 'datastructures', 'deep_learning', 'gans', 'awp', 'cuda'];
+export const study = ['datastructures', 'deep_learning', 'awp', 'cuda'];
 export const nav = [
   ['index', 'nav_home'],
   ['projects', 'nav_projects'],

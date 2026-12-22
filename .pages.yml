@@ -317,6 +317,12 @@ content:
   - name: group5
     label: AI-Assisted Development
     type: text
+  - name: group6
+    label: Communications & Signal Processing
+    type: text
+  - name: group7
+    label: Operations Research & Analytics
+    type: text
 - name: socials
   label: Socials
   type: file

@@ -58,5 +58,7 @@
   "article": "Article",
   "menu": "Menu",
   "top": "Back to top",
-  "credits_privacy": "Credits & privacy"
+  "credits_privacy": "Credits & privacy",
+  "skill_cat6_name": "Communications & Signal Processing",
+  "skill_cat7_name": "Operations Research & Analytics"
 }

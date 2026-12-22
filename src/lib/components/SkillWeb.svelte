@@ -8,6 +8,8 @@
     BrainCircuit,
     Server,
     Terminal,
+    RadioTower,
+    ChartNoAxesCombined,
     BookOpen,
     ArrowUpRight,
     Plus,
@@ -19,34 +21,38 @@
     locale,
     open,
   }: { t: Dictionary; locale: string; open: (id: string) => void } = $props();
-  const icons = [CodeXml, Cpu, BrainCircuit, Server, Terminal, BookOpen];
-  const examples = [
-    ['uav', 'portfolio'],
-    ['plant', 'robot'],
-    ['gan', 'demand', 'facevision'],
-    ['rag', 'cipher'],
-    [],
-    [],
-  ].map(ids => ids.filter(id=>projects.some(p=>p.id===id)));
+  const links = [
+    ['uav', 'portfolio'], ['plant'], ['gan', 'demand', 'facevision', 'stardetection'],
+    ['rag', 'cipher'], [], ['nr', 'uav'], ['nr', 'demand']
+  ];
+  const glyphs = [CodeXml, Cpu, BrainCircuit, Server, Terminal, RadioTower, ChartNoAxesCombined];
+  const icons = [...skills.map((_,i)=>glyphs[i] ?? Network), BookOpen];
+  const examples = icons.map((_,i)=>(links[i] ?? []).filter(id=>projects.some(p=>p.id===id)));
   const names = $derived([
     ...skills.map((_, i) => t['skill_cat' + (i + 1) + '_name']),
     t.currently_learning_heading,
   ]);
+  const count=icons.length;
+  const spokes=count*2;
+  const radius=148;
+  const number=(n:number)=>String(n).padStart(2,'0');
   let active = $state(0);
-  let bearing = $state(-150);
+  // The red marking points down in the original SVG. Start it at twelve o'clock.
+  let bearing = $state(-180);
   function select(i:number) {
-    bearing += ((i-active+9)%6-3)*60;
+    const steps=(i-active+count)%count;
+    bearing += (steps>count/2 ? steps-count : steps)*360/count;
     active=i;
   }
   function point(i: number, r: number) {
-    const angle = ((i - 2) * Math.PI) / 6;
+    const angle = i * 2 * Math.PI / spokes - Math.PI / 2;
     return [Math.cos(angle) * r, Math.sin(angle) * r];
   }
   const ring = (r: number) =>
     'M' +
     point(0, r) +
     Array.from(
-      { length: 12 },
+      { length: spokes },
       (_, i) => 'Q' + point(i + 0.5, r * 0.78) + ' ' + point(i + 1, r),
     ).join('') +
     'Z';
@@ -55,7 +61,7 @@
 <section class="block" id="skills">
   <div class="heading">
     <h2><Network />{sectionTitle(t, locale, 'skills_heading')}</h2>
-    <span dir="ltr">0{active + 1} / 06</span>
+    <span dir="ltr">{number(active+1)} / {number(count)}</span>
   </div>
   <div class="spread">
     <div class="map" dir="ltr">
@@ -66,16 +72,16 @@
           fill="none"
           stroke="var(--paper)"
         >
-          {#each [32, 60, 97, 139, 192, 253, 328, 432] as r}
+          {#each [41, 71, 108, 148, 192, 253, 328, 432] as r}
             <path d={ring(r)} stroke-width="1.3" opacity=".55" />
           {/each}
-          {#each Array(12) as _, i}
+          {#each Array(spokes) as _, i}
             <path d={'M0 0L' + point(i, 600)} stroke-width="2" opacity=".75" />
           {/each}
           {#key active}
             <path
               class="shot"
-              d={'M0 0L' + point(2 * active, 144)}
+              d={'M0 0L' + point(2 * active, radius)}
               stroke="#ff392f"
               stroke-width="6"
             />
@@ -85,14 +91,14 @@
         {#each icons as Icon, i}
           <button
             class="node"
-            style:left={50 + point(i * 2, 144)[0] / 4 + '%'}
-            style:top={50 + point(i * 2, 144)[1] / 4 + '%'}
+            style:left={50 + point(i * 2, radius)[0] / 4 + '%'}
+            style:top={50 + point(i * 2, radius)[1] / 4 + '%'}
             aria-label={names[i]}
             title={names[i]}
             aria-pressed={active === i}
             onclick={() => select(i)}
           >
-            <Icon /><small>0{i + 1}</small>
+            <Icon /><small>{number(i+1)}</small>
           </button>
         {/each}
       </div>
@@ -104,7 +110,7 @@
           aria-expanded={active === i}
           onclick={() => select(i)}
         >
-          <span>0{i + 1}</span>{name}{#if active === i}<Minus />{:else}<Plus
+          <span>{number(i+1)}</span>{name}{#if active === i}<Minus />{:else}<Plus
             />{/if}
         </button>
         {#if active === i}
@@ -189,7 +195,7 @@
   .node {
     position: absolute;
     transform: translate(-50%, -50%);
-    width: 17%;
+    width: clamp(44px, 15%, 72px);
     aspect-ratio: 1;
     display: grid;
     place-items: center;
@@ -206,8 +212,8 @@
   }
   .node small {
     position: absolute;
-    right: -13%;
-    bottom: -6%;
+    right: -14%;
+    bottom: -8%;
     background: var(--ink);
     color: white;
     padding: 1px 5px;
@@ -218,6 +224,9 @@
     background: var(--red);
     color: white;
     scale: 1.12;
+  }
+  .node[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--paper), 3px 3px 0 3px #00c8dd;
   }
   .node[aria-pressed='true'] small {
     background: var(--paper);
@@ -273,7 +282,15 @@
       margin: 16px 4px 24px 0;
     }
     .dial {
-      width: min(84%, 320px);
+      width: min(96%, 360px);
+      margin-block: 8px;
+    }
+    .node small {
+      font-size: 11px;
+      line-height: 1.15;
+      padding: 1px 3px;
+      bottom: -12%;
+      right: -12%;
     }
     .map {
       border: 0;
