@@ -195,8 +195,9 @@
               class="piece"
               lang={entry.lang}
               dir="ltr"
-              href={href('writing') + '?file=' + entry.id}
+              href={base+'/read/'+entry.id+'/'}
               onclick={(e) => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
                 open(entry.id);
               }}

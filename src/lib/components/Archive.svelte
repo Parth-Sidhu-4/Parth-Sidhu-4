@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import { sectionTitle } from '$lib/catalog';
   import { ArrowUpRight, ChevronLeft, ChevronRight, Folder, Pause, Play } from '@lucide/svelte';
   import { projects, type Dictionary } from '$lib/catalog';
@@ -97,14 +98,18 @@
   >
     {#each projects as p, i (p.id)}
       {#if expanded || (i >= pos && i < pos + count)}
-        <button class="panel" aria-haspopup="dialog" onclick={() => open(p.id)}>
+        <a class="panel" href={base+'/read/'+p.id+'/'} aria-haspopup="dialog" onclick={(e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          open(p.id);
+        }}>
           <div class="art"><Plate image={p.image} art={p.art} /><b>{String(i + 1).padStart(2, '0')}</b></div>
           <div class="body">
             <small>{p.category}</small><strong dir="auto">
               {locale === 'en' ? p.title : t['project_' + p.id + '_title']}
             </strong><ArrowUpRight />
           </div>
-        </button>
+        </a>
       {/if}
     {/each}
   </div>
@@ -144,6 +149,7 @@
 </div>
 
 <style>
+  a.panel {color:inherit;text-decoration:none}
   .controls,
   .turn,
   .thread {

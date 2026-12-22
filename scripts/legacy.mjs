@@ -34,9 +34,13 @@ for (const section of ['projects', 'writing']) {
     alias(section + '/' + id, (section === 'writing' ? 'writing/' : '') + '?file=' + id);
 }
 
-// Detail dialogs share the canonical address of their containing page.
+// Include the prerendered, shareable editions of each dialog.
 const { home } = JSON.parse(readFileSync('src/lib/data/site.json', 'utf8'));
 const urls = [home, home + 'writing/', home + 'credits/'];
+for (const section of ['projects', 'writing']) {
+  for (const {id} of JSON.parse(readFileSync('src/lib/data/' + section + '.json', 'utf8')))
+    urls.push(home + 'read/' + id + '/');
+}
 writeFileSync('build/sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
