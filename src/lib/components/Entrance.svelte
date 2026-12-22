@@ -129,10 +129,10 @@
             </clipPath>
           </defs>
           <g class="glitch">
-            <g clip-path="url(#issueCuts)"><use href="#issueInk" x="-19" style="filter:hue-rotate(264deg) saturate(1.6)"/></g>
-            <g clip-path="url(#issueEcho)"><use href="#issueInk" x="17" style="filter:hue-rotate(105deg) saturate(1.7)"/></g>
-            <path fill="#06f2ef" d="M720 218h178v4H720zM921 351h164v4H921z"/>
-            <path fill="#b5ff2b" d="M865 144h63v5h-63zM787 323h57v5h-57z"/>
+            <g clip-path="url(#issueCuts)"><use href="#issueInk" x="-19" style="filter:sepia(1) saturate(8) hue-rotate(285deg)"/></g>
+            <g clip-path="url(#issueEcho)"><use href="#issueInk" x="17" style="filter:sepia(1) saturate(8) hue-rotate(155deg)"/></g>
+            <path fill="#00baff" d="M720 218h178v4H720zM921 351h164v4H921z"/>
+            <path fill="#ff1263" d="M865 144h63v5h-63zM787 323h57v5h-57z"/>
           </g>
         </svg>
         <div class="shout" dir="auto">{t.shimla}</div>
@@ -197,7 +197,7 @@
   @keyframes misprint{
     0%,2%,5%,51%,100%{filter:none;transform:none}
     1%,50%{filter:drop-shadow(3px 0 #10c9ed) drop-shadow(-3px 0 #ff2178);transform:translateX(-2px)}
-    3.5%{filter:drop-shadow(-2px 0 #8822f9);transform:translateX(1px)}
+    3.5%{filter:drop-shadow(-2px 0 #ff3545);transform:translateX(1px)}
   }
   @keyframes turn{30%{transform:rotate(0) scale(1.04);filter:drop-shadow(6px 0 cyan) drop-shadow(-6px 0 #f08)}100%{transform:rotateY(-105deg)}}
   @keyframes fade{60%{opacity:1}100%{opacity:0}}

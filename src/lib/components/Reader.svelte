@@ -83,9 +83,9 @@
   }
   @keyframes register {
     0%,100% {opacity:0}
-    12% {opacity:.9;transform:translateX(-12px);filter:hue-rotate(95deg);clip-path:polygon(0 15%,100% 7%,100% 32%,0 38%)}
-    36% {opacity:.8;transform:translateX(16px);filter:hue-rotate(250deg);clip-path:polygon(0 44%,100% 44%,100% 53%,0 60%)}
-    61% {opacity:.6;transform:translateX(-6px);filter:hue-rotate(120deg);clip-path:inset(69% 0 14%)}
+    12% {opacity:.9;transform:translateX(-12px);filter:sepia(1) saturate(8) hue-rotate(285deg);clip-path:polygon(0 15%,100% 7%,100% 32%,0 38%)}
+    36% {opacity:.8;transform:translateX(16px);filter:sepia(1) saturate(8) hue-rotate(155deg);clip-path:polygon(0 44%,100% 44%,100% 53%,0 60%)}
+    61% {opacity:.6;transform:translateX(-6px);filter:sepia(1) saturate(8) hue-rotate(300deg);clip-path:inset(69% 0 14%)}
     83% {opacity:.4;transform:translateX(3px);clip-path:inset(21% 0 72%)}
   }
   .inside {

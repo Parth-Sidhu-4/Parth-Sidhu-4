@@ -33,7 +33,7 @@
       const x=cx+random(19)-9, y=cy+random(21)-10;
       const w=14+random(32), h=3+random(7);
       const dx=(random(2)?1:-1)*(3+random(6));
-      return {x,y,w,h,dx,dy:random(5)-2,ink:['#9e3cff','#bcff38','#00eaff'][random(3)]};
+      return {x,y,w,h,dx,dy:random(5)-2,ink:['#ff1263','#00baff','#ff3545'][random(3)]};
     });
   }
   let chips=$state.raw<ReturnType<typeof flecks>>([]);
@@ -107,24 +107,24 @@
           <clipPath id="rips">
             <path d="M190 53h452v9H190zM214 94h270v23H214zM185 166h485v8H185zM209 207h331v32H209zM290 285h372v6H290zM240 319h318v17H240zM290 370h231v28H290z"/>
           </clipPath>
-          <clipPath id="violetCuts">
+          <clipPath id="pinkCuts">
             <path
               d="M160 36H544L461 102H200ZM220 144H642V165H220ZM245 240L548 205L516 271L245 297ZM330 333H665V350H330Z"
             />
           </clipPath>
-          <clipPath id="limeCuts">
+          <clipPath id="blueCuts">
             <path
               d="M345 12H690V34H345ZM202 108H550L464 139H202ZM167 180H646V201H167ZM255 306H519V328H255Z"
             />
           </clipPath>
-          <filter id="violetInk" color-interpolation-filters="sRGB">
+          <filter id="pinkInk" color-interpolation-filters="sRGB">
             <feColorMatrix
-              values=".35 .45 .1 0 .16  .08 .18 .04 0 0  .12 .28 .10 0 .49  0 0 0 1 0"
+              values=".22 .5 .08 0 .45  .09 .25 .04 0 0  .16 .36 .08 0 .15  0 0 0 1 0"
             />
           </filter>
-          <filter id="limeInk" color-interpolation-filters="sRGB">
+          <filter id="blueInk" color-interpolation-filters="sRGB">
             <feColorMatrix
-              values=".12 .25 .04 0 0  .2 .42 .08 0 .3  .1 .3 .1 0 .09  0 0 0 1 0"
+              values=".08 .2 .04 0 0  .18 .45 .07 0 .21  .22 .5 .08 0 .48  0 0 0 1 0"
             />
           </filter>
         </defs>
@@ -145,20 +145,20 @@
           {/if}
           {#if phase === 'opening' || phase === 'closing'}
             <g class="fracture" aria-hidden="true">
-              <g clip-path="url(#violetCuts)">
-                <image class="offset-a" href={incoming} x="-499" y="-72" width="1536" height="1024" filter="url(#violetInk)" />
+              <g clip-path="url(#pinkCuts)">
+                <image class="offset-a" href={incoming} x="-499" y="-72" width="1536" height="1024" filter="url(#pinkInk)" />
               </g>
-              <g clip-path="url(#limeCuts)">
-                <image class="offset-b" href={outgoing} x="-499" y="-72" width="1536" height="1024" filter="url(#limeInk)" />
+              <g clip-path="url(#blueCuts)">
+                <image class="offset-b" href={outgoing} x="-499" y="-72" width="1536" height="1024" filter="url(#blueInk)" />
               </g>
               <g class="echo" clip-path="url(#rips)">
                 <image href={outgoing} x="-499" y="-72" width="1536" height="1024" />
                 <path fill="url(#screenDots)" d="M178 0H705V430H178Z"/>
               </g>
-              <g class="offset-b" fill="#c6ff30">
+              <g class="offset-b" fill="#00baff">
                 <path d="M248 83h114v4H248zM528 279h123v5H528zM319 343h55v3h-55z"/>
-                <path fill="#af38ff" d="M191 181h131v6H191zM432 118h148v3H432zM382 373h96v6h-96z"/>
-                <path stroke="#20edff" stroke-width="3" fill="none" d="M225 99l16 16m0-16-16 16m310 114h22m-11-11v22M340 314l14 14m0-14-14 14"/>
+                <path fill="#ff1263" d="M191 181h131v6H191zM432 118h148v3H432zM382 373h96v6h-96z"/>
+                <path stroke="#42d5ff" stroke-width="3" fill="none" d="M225 99l16 16m0-16-16 16m310 114h22m-11-11v22M340 314l14 14m0-14-14 14"/>
               </g>
             </g>
           {/if}
