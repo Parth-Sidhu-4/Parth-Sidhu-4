@@ -49,3 +49,5 @@ writeFileSync('build/sitemap.xml', [
   ''
 ].join('\n'));
 await import('./profiles.mjs');
+await import('./optimize.mjs');
+await import('./missing.mjs');

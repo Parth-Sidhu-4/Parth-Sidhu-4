@@ -1,3 +1,4 @@
+import './issue.mjs';
 import { readFileSync } from 'node:fs';
 import { build } from 'vite';
 

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { deck } from '$lib/music.svelte';
+  const soundtrack=deck();
   import { base } from '$app/paths';
   let { art, image }: { art: number; image:string } = $props();
   const feature = [
@@ -22,7 +24,7 @@
   overflow="hidden"
 >
   <image
-    href={base + '/images/' + (art < 3 ? 'cover' : 'plates') + '.webp'}
+    href={soundtrack.entered ? base + '/images/' + (art < 3 ? 'cover' : 'plates') + '.webp' : undefined}
     width="1536"
     height="1024"
   />

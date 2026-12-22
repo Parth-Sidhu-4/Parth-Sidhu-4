@@ -177,5 +177,6 @@
   .video .row a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
+  @media(max-width:800px){.sound{top:12px;bottom:auto;right:5vw}.switch{width:35px;height:35px}.switch :global(svg){width:19px;height:19px}.switch:before{display:none}:global(html[dir=rtl]) .sound{left:5vw;right:auto}.peek{display:none}}
   @media print{.sound{display:none}}
 </style>

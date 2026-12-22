@@ -1,4 +1,6 @@
 <script lang="ts">
+  import {deck} from '$lib/music.svelte';
+  const soundtrack=deck();
   import { onDestroy } from 'svelte';
   import { base } from '$app/paths';
   import {
@@ -86,7 +88,7 @@
         </clipPath>
       </defs>
       <image
-        href={base + '/images/cover.webp'}
+        href={soundtrack.entered ? base + '/images/cover.webp' : undefined}
         clip-path="url(#skyline)"
         width="1536"
         height="1024"
@@ -98,7 +100,7 @@
           />
         </clipPath>
         <defs>
-          <image id="portraitInk" href={base + '/images/unmasked.webp'} x="-499" y="-72" width="1536" height="1024" />
+          <image id="portraitInk" href={soundtrack.entered ? base + '/images/unmasked.webp' : undefined} x="-499" y="-72" width="1536" height="1024" />
           <pattern id="screenDots" width="6" height="6" patternUnits="userSpaceOnUse">
             <circle cx="2" cy="2" r="1.6" fill="#160f29"/>
           </pattern>

@@ -163,7 +163,7 @@
         {#each languages as language}
           <option
             value={language.code}
-            lang={language.code}
+            lang={language.code==='bj'?'bho':language.code}
             dir={language.rtl ? 'rtl' : 'ltr'}
           >
             {language.name}

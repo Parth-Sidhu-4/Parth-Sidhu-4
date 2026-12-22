@@ -50,7 +50,7 @@
                 : t[experience[i][0]]}
               onclick={() => (indices[g] = i)}
             >
-              <img src={logo(org)} alt="" />
+              <img loading="lazy" src={logo(org)} alt="" />
             </button>
           {/each}
         </div>

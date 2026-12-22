@@ -1,4 +1,5 @@
 <script lang="ts">
+  import {dev} from '$app/environment';
   import Multiverse from './Multiverse.svelte';
   import {onMount,tick} from 'svelte';
   import {base} from '$app/paths';
@@ -67,7 +68,9 @@
     playTheme();
   }
   onMount(()=>{
-    theme=new Audio(base+'/entrance.mp3');
+    theme=new Audio();
+    theme.preload='none';
+    theme.src=base+'/entrance.mp3';
     theme.onended=theme.onerror=()=>{d.introActive=false};
     window.addEventListener('click',retry);
     void show();
@@ -102,7 +105,7 @@
           <Globe size={16}/><span dir="auto">{lang.info.name}</span><ChevronDown size={14}/>
           <select aria-label={t.language} value={lang.code} onchange={e=>lang.select(e.currentTarget.value)}>
             {#each languages as option}
-              <option value={option.code} lang={option.code} dir={option.rtl?'rtl':'ltr'}>{option.name}</option>
+              <option value={option.code} lang={option.code==='bj'?'bho':option.code} dir={option.rtl?'rtl':'ltr'}>{option.name}</option>
             {/each}
           </select>
         </label>
@@ -110,7 +113,11 @@
       <img class="title" src={base+'/almanac.svg'} alt="Parth’s Almanac" />
       <div class="panel">
         <svg viewBox="679 75 737 531" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          {#if dev}
           <image id="issueInk" href={base+'/images/cover.webp'} width="1536" height="1024"/>
+          {:else}
+          <image id="issueInk" href={base+'/images/issue.webp'} x="645" y="54" width="805" height="573"/>
+          {/if}
           <defs>
             <clipPath id="issueCuts">
               <path d="M690 166H1220V179H690ZM771 246L1230 217V240L771 269ZM728 333H1165V343H728ZM904 420H1311V433H904Z"/>

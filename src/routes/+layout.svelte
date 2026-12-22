@@ -2,6 +2,7 @@
   import {Language} from '$lib/language.svelte';
   import {setContext,onMount} from 'svelte';
   import {Deck} from '$lib/music.svelte';
+  import {dev} from '$app/environment';
   import {page} from '$app/state';
   import Offline from '$lib/components/Offline.svelte';
   const fallback=$derived('offlineCover' in page.data);
@@ -33,6 +34,7 @@
   {/if}
 {/if}
 <svelte:head>
+  {#if !fallback}<link rel="preload" fetchpriority="high" as="image" href={base+(dev?"/images/cover.webp":"/images/issue.webp")}/>{/if}
   <link rel="alternate" type="text/plain" title="Parth Sidhu" href={site.home+'llms.txt'} />
   <link rel="alternate" type="text/plain" title="Parth Sidhu · CV" href={site.home+'llms-full.txt'} />
 </svelte:head>
@@ -59,8 +61,8 @@
 </details>
 {/if}
 <style>
-  .directory{max-width:1440px;margin:auto;padding:1rem max(6%,4rem) 5rem;color:var(--ink)}
-  summary{cursor:pointer;font:500 1rem var(--mono);border-top:2px solid;padding-top:1rem}
+  .directory{max-width:1440px;margin:auto;padding:1rem 5% 3rem;color:var(--ink)}
+  summary{cursor:pointer;font:700 1.1rem var(--sans);padding:.7rem;background:#ffd43a;border:2px solid;box-shadow:3px 3px var(--ink);width:fit-content}
   summary::marker,a:hover{color:var(--red)}
   .directory div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:2rem;padding-top:1rem}
   a{display:block;padding:.5rem 0;color:inherit;overflow-wrap:anywhere}

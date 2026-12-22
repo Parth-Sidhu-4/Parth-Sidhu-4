@@ -710,3 +710,10 @@ dialog::backdrop {
     margin: 0;
   }
 }
+@media screen and (max-width:800px){
+  .site>header{position:sticky;top:0;background:var(--paper);z-index:12;box-shadow:6vw 0 var(--paper),-6vw 0 var(--paper)}
+  .site:has(.sound)>header{padding-inline-end:46px}
+  .site .brand .wordmark{width:min(37vw,225px)}
+  .site .lift{display:none}
+  html{scroll-padding-top:78px}
+}

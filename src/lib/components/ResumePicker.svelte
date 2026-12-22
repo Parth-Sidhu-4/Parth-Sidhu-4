@@ -41,7 +41,7 @@
   h2{display:block;margin-top:8px;font:800 clamp(24px,5vw,38px)/1.25 var(--sans);overflow-wrap:anywhere}
   h2:lang(en){font:italic 400 clamp(32px,7vw,48px)/1.16 var(--display);text-transform:uppercase;text-shadow:2px 3px var(--red)}
   .files{display:grid;gap:12px;padding:5%}
-  a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(10px,3vw,18px);border:2px solid;box-shadow:3px 3px var(--ink);text-decoration:none;color:var(--ink);padding-inline-end:12px;font:700 clamp(16px,3.8vw,23px)/1.25 var(--sans);transition:transform .15s}
+  a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(10px,3vw,18px);border:2px solid;box-shadow:3px 3px var(--ink),7px 3px var(--ink-color);text-decoration:none;color:var(--ink);padding-inline-end:12px;font:700 clamp(16px,3.8vw,23px)/1.25 var(--sans);transition:transform .15s}
   a:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:4px 5px var(--red);background:white}
   .stamp{align-self:stretch;min-height:76px;width:clamp(56px,14vw,90px);display:grid;place-items:center;position:relative;background:radial-gradient(#0003 1px,transparent 1.3px) 0 0/5px 5px,var(--ink-color);border-inline-end:2px solid}
   small{position:absolute;bottom:0;inset-inline-end:0;background:var(--ink);padding:0 4px;color:white;font:500 12px var(--mono)}
