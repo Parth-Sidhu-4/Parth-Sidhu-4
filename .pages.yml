@@ -276,16 +276,24 @@ content:
     label: About Me Heading
     type: string
     localized: true
-  - name: about_me_para1
-    label: About Me Para1
+  - name: about_opening
+    label: Opening (italic)
     type: text
     localized: true
-  - name: about_me_para2
-    label: About Me Para2
+  - name: about_story
+    label: Story (one paragraph per line)
     type: text
     localized: true
-  - name: hobbies_text
-    label: Hobbies Text
+  - name: about_poet
+    label: Poet line (italic)
+    type: text
+    localized: true
+  - name: about_closing
+    label: Closing (bold italic)
+    type: text
+    localized: true
+  - name: resume_summary
+    label: Résumé summary
     type: text
     localized: true
 - name: skills

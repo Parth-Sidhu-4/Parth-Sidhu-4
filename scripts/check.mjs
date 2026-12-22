@@ -6,6 +6,12 @@ function json(path) {
 const projects = json('data/projects'),
   writing = json('data/writing'),
   langs = json('data/languages');
+const profile = JSON.parse(read('content/profile.json', 'utf8'));
+for (const { code } of langs) {
+  for (const key of ['about_opening', 'about_story', 'about_poet', 'about_closing']) {
+    assert.ok(profile[key][code]?.trim(), code + ' missing ' + key);
+  }
+}
 const all = [...projects, ...writing];
 assert.equal(new Set(all.map((x) => x.id)).size, all.length);
 assert.equal(new Set(langs.map((x) => x.code)).size, 30);

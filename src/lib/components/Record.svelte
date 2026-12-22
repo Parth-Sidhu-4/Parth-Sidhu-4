@@ -19,7 +19,7 @@
     <a href={'mailto:' + email}>{email}</a> ·
     <a href={socials.find((x) => x.name === 'GitHub')?.url}>GitHub</a>
     · <a href={socials.find((x) => x.name === 'LinkedIn')?.url}>LinkedIn</a>
-    <p>{t.about_me_para2}</p>
+    <p>{t.resume_summary}</p>
   {/if}
   <div class="positions">
     {#if resume}<h2>{t.experience_heading}</h2>{/if}

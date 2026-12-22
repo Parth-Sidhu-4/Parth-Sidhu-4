@@ -200,9 +200,12 @@
     <img src={base + t.photo} alt="Parth Sidhu" />
     <div class="copy">
       <h2 id="about-heading">{t.about_me_heading}</h2>
-      <p>{t.about_me_para1}</p>
-      <p>{t.about_me_para2}</p>
-      <p>{t.hobbies_text}</p>
+      <p><em>{t.about_opening}</em></p>
+      {#each t.about_story.split(/\r?\n/).filter(line => line.trim()) as paragraph}
+        <p>{paragraph}</p>
+      {/each}
+      <p><em>{t.about_poet}</em></p>
+      <p><strong><em>{t.about_closing}</em></strong></p>
       <div class="actions">
         <a class="solid" href="#projects">{t.explore} <ArrowDown /></a>
         <a
@@ -441,7 +444,8 @@
   }
   .about p {
     font: 400 clamp(17px, 1.34cqw, 23px)/1.38 var(--sans);
-    margin-top: 0.35em;
+    margin-top: 0.22em;
+    overflow-wrap: anywhere;
   }
   .about .actions {
     margin-top: 1em;
