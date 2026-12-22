@@ -71,4 +71,4 @@ jobs:
         run: |
           set -o pipefail
           npx --yes lighthouse@13.9.1 https://parth-sidhu-4.github.io/Parth-Sidhu-4/ --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=report.json --quiet
-          node -e "const d=require('./report.json'); if(d.runtimeError || !d.categories.performance.score || d.finalDisplayedUrl!==d.requestedUrl) process.exit(1); console.log('Live scores',Object.values(d.categories).map(x=>x.score),d.audits['largest-contentful-paint'].displayValue)" | tee -a "$GITHUB_STEP_SUMMARY"
+          node -e "const d=require('./report.json'); if(d.runtimeError || !d.categories.performance.score || d.finalDisplayedUrl!==d.requestedUrl) process.exit(1); console.log('Live scores',Object.values(d.categories).map(x=>x.score),['first-contentful-paint','largest-contentful-paint','speed-index','total-blocking-time','cumulative-layout-shift'].map(k=>[k,d.audits[k].displayValue]))" | tee -a "$GITHUB_STEP_SUMMARY"

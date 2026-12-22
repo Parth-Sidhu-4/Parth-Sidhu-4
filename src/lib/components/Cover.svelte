@@ -201,7 +201,7 @@
     <p class="bio">{t.lead}</p>
   </div>
   <section class="about" aria-labelledby="about-heading" dir="auto">
-    <div class="portrait-frame"><img src={base + t.photo} alt="Parth Sidhu" /></div>
+    <div class="portrait-frame"><img decoding="async" fetchpriority="low" src={base + t.photo} alt="Parth Sidhu" /></div>
     <div class="copy">
       <h2 id="about-heading">{t.about_me_heading}</h2>
       <p><em>{t.about_opening}</em></p>
