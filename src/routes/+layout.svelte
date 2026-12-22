@@ -2,6 +2,16 @@
   import {Language} from '$lib/language.svelte';
   import {setContext,onMount} from 'svelte';
   import {Deck} from '$lib/music.svelte';
+  import {page} from '$app/state';
+  import Offline from '$lib/components/Offline.svelte';
+  const fallback=$derived('offlineCover' in page.data);
+  let disconnected=$state(false);
+  onMount(()=>{
+    const lost=()=>{disconnected=true};
+    if(!navigator.onLine)lost();
+    window.addEventListener('offline',lost);
+    return ()=>window.removeEventListener('offline',lost);
+  });
   import Entrance from '$lib/components/Entrance.svelte';
   import { base } from "$app/paths";
   import site from "$lib/data/site.json";
@@ -12,11 +22,15 @@
   setContext('mixtape',new Deck());
 </script>
 {@render children()}
+{#if !fallback}
 <Entrance />
+{#if disconnected}<Offline resume={()=>disconnected=false}/>{/if}
+{/if}
 <svelte:head>
   <link rel="alternate" type="text/plain" title="Parth Sidhu" href={site.home+'llms.txt'} />
   <link rel="alternate" type="text/plain" title="Parth Sidhu · CV" href={site.home+'llms-full.txt'} />
 </svelte:head>
+{#if !fallback}
 <details class="directory" lang={lang.tag} dir={lang.info.rtl ? 'rtl' : 'ltr'}>
   <summary>{lang.words.nav_home} / {lang.words.nav_projects} + {lang.words.nav_poems_articles}</summary>
   <div>
@@ -37,6 +51,7 @@
     </section>
   </div>
 </details>
+{/if}
 <style>
   .directory{max-width:1440px;margin:auto;padding:1rem max(6%,4rem) 5rem;color:var(--ink)}
   summary{cursor:pointer;font:500 1rem var(--mono);border-top:2px solid;padding-top:1rem}
