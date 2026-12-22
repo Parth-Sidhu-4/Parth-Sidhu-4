@@ -153,7 +153,7 @@
   :global(html[data-cover="pending"]) dialog:not([open]){display:flex;z-index:50;pointer-events:none}
   dialog[open]{display:flex}
   dialog::backdrop{background:#100f14}
-  .book{position:relative;width:min(89vw,62svh,570px);min-width:min(310px,90vw);margin:auto;padding:clamp(9px,1.6vh,16px);background:linear-gradient(90deg,#0003,transparent 1.5%,#0002 2%,transparent 3%),var(--paper);box-shadow:0 0 0 3px black,4px 4px #faf0df,7px 7px black,10px 10px #df2624,20px 25px 50px #000b;transform:rotate(-2deg);transform-origin:left center;container-type:inline-size}
+  .book{position:relative;width:min(89vw,62svh,570px);min-width:min(310px,90vw);margin:auto;padding:clamp(9px,1.6vh,16px);background:linear-gradient(90deg,#0003,transparent 1.5%,#0002 2%,transparent 3%),var(--newsprint),var(--paper);box-shadow:0 0 0 3px black,4px 4px #faf0df,7px 7px black,10px 10px #df2624,20px 25px 50px #000b;transform:rotate(-2deg);transform-origin:left center;container-type:inline-size}
   .edition,.track,button,label{display:flex;align-items:center;gap:2cqw}
   .edition{font:bold clamp(12px,3.45cqw,19px) var(--mono);border-block:2px solid;min-height:40px}
   .edition bdi{text-transform:uppercase}

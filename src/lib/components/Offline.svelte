@@ -82,7 +82,7 @@
     position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border:none;padding:0;background:#100d16;color:#120e13;overflow:auto}
   dialog[open]{display:flex;align-items:safe center;justify-content:center}
   dialog::backdrop{background:#100d16}
-  article{position:relative;transform:rotate(-1.6deg);width:min(86vw,450px);padding:clamp(12px,2vw,20px);background:#fcf5e9;color:#100d16;border:3px solid;box-shadow:4px 4px #fcf5e9,7px 7px black,10px 10px #d42020;margin:24px 0;text-align:center;box-sizing:border-box}
+  article{position:relative;transform:rotate(-1.6deg);width:min(86vw,450px);padding:clamp(12px,2vw,20px);background:var(--newsprint),#fcf5e9;color:#100d16;border:3px solid;box-shadow:4px 4px #fcf5e9,7px 7px black,10px 10px #d42020;margin:24px 0;text-align:center;box-sizing:border-box}
   header{display:flex;align-items:center;justify-content:space-between;border-block:2px solid;padding:7px 0;margin-bottom:10px}
   header img:first-child{width:10%}img+img{width:74%}b{background:#100e12;color:white;padding:4px;font:700 16px monospace}
   .sky{position:relative;aspect-ratio:2;display:grid;place-items:center;color:#fff6e4;background:radial-gradient(#fff2 1px,transparent 1px) 0 0/5px 5px,linear-gradient(130deg,#262033,#090810);overflow:hidden;border:2px solid black}
