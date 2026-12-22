@@ -51,5 +51,12 @@
   "mute": "Disattiva l’audio",
   "unmute": "Riattiva l’audio",
   "play": "Riproduci",
-  "pause": "Pausa"
+  "pause": "Pausa",
+  "lab": "Laboratorio del multiverso",
+  "missions": "Missioni sul campo",
+  "origin": "Le origini",
+  "powers": "Rete dei poteri",
+  "portal": "Apri un portale",
+  "install": "Installa app",
+  "ios_install": "Condividi → Aggiungi alla schermata Home"
 }

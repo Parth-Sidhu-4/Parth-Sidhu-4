@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Chapter from '$lib/components/Chapter.svelte';
   import { ArrowUpRight, ChevronLeft, ChevronRight, Folder, Pause, Play } from '@lucide/svelte';
   import { projects, type Dictionary } from '$lib/catalog';
   import { onMount } from 'svelte';
@@ -63,6 +64,7 @@
 
 <div class="block" id="projects" role="region" aria-label={t.files} bind:clientWidth={width} bind:this={section}
   onpointerdown={()=>holding=true}>
+  <Chapter name="lab" />
   <div class="heading">
     <h2><Folder fill="currentColor" />{t.files}</h2>
     <div class="controls" dir="ltr">

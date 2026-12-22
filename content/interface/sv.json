@@ -51,5 +51,12 @@
   "mute": "Stäng av ljudet",
   "unmute": "Slå på ljudet",
   "play": "Spela upp",
-  "pause": "Pausa"
+  "pause": "Pausa",
+  "lab": "Multiversums labb",
+  "missions": "Fältuppdrag",
+  "origin": "Så började det",
+  "powers": "Krafternas nät",
+  "portal": "Öppna en portal",
+  "install": "Installera appen",
+  "ios_install": "Dela → Lägg till på hemskärmen"
 }

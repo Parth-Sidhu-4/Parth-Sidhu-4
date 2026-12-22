@@ -51,5 +51,12 @@
   "mute": "將音樂靜音",
   "unmute": "取消音樂靜音",
   "play": "播放",
-  "pause": "暫停"
+  "pause": "暫停",
+  "lab": "多元宇宙實驗室",
+  "missions": "實地任務",
+  "origin": "起源故事",
+  "powers": "能力之網",
+  "portal": "開啟傳送門",
+  "install": "安裝應用程式",
+  "ios_install": "分享 → 加入主畫面"
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Chapter from '$lib/components/Chapter.svelte';
   import { base } from '$app/paths';
   import { skills, study, projects, type Dictionary } from '$lib/catalog';
   import {
@@ -52,6 +53,7 @@
 </script>
 
 <section class="block" id="skills">
+  <Chapter name="powers" />
   <div class="heading">
     <h2><Network />{t.skills_heading}</h2>
     <span dir="ltr">0{active + 1} / 06</span>
