@@ -140,7 +140,7 @@
   {/key}
 </dialog>
 <style>
-  dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:24px 0;border:0;color:var(--ink);background:radial-gradient(#ffffff16 1px,transparent 1.4px) 0 0/6px 6px,radial-gradient(ellipse at center,#38222b,#100f14 70%);perspective:1500px;overflow:auto}
+  dialog{--paper:#fcf5e9;--ink:#0a0908;--sans:'Roboto Condensed',Arial,sans-serif;--display:'Anton',Impact,sans-serif;--mono:'IBM Plex Mono',monospace;box-sizing:border-box;font-family:var(--sans);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:24px 0;border:0;color:var(--ink);background:radial-gradient(#ffffff16 1px,transparent 1.4px) 0 0/6px 6px,radial-gradient(ellipse at center,#38222b,#100f14 70%);perspective:1500px;overflow:auto}
   dialog[open]{display:flex}
   dialog::backdrop{background:#100f14}
   .book{position:relative;width:min(89vw,62svh,570px);min-width:min(310px,90vw);margin:auto;padding:clamp(9px,1.6vh,16px);background:linear-gradient(90deg,#0003,transparent 1.5%,#0002 2%,transparent 3%),var(--paper);box-shadow:0 0 0 3px black,4px 4px #faf0df,7px 7px black,10px 10px #df2624,20px 25px 50px #000b;transform:rotate(-2deg);transform-origin:left center;container-type:inline-size}

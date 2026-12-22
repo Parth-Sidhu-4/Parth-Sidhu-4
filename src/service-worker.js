@@ -36,7 +36,8 @@ worker.addEventListener('fetch', event => {
       if(match)return match;
     }
     try{
-      const response=await fetch(req);
+      // An HTTP-cached homepage can otherwise mask a failed navigation.
+      const response=navigation ? await fetch(req,{cache:'no-store'}) : await fetch(req);
       if(!navigation && response.ok && !response.redirected && response.status===200 && !url.search)
         await cache.put(req,response.clone()).catch(()=>{});
       return response;
