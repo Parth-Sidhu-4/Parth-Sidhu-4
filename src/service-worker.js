@@ -9,7 +9,7 @@ const assets = new Set(build.filter(path => /\.(js|css|woff2)$/.test(path)));
 worker.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll([home+'offline/', ...[1610,928,65,616].map(id=>home+'earth-'+id+'.svg'), ...assets, home+'mark.svg', home+'almanac.svg',
+    await cache.addAll([home+'offline/', ...[1218,1610,928,65,616].map(id=>home+'earth-'+id+'.svg'), ...assets, home+'mark.svg', home+'almanac.svg',
       home+'web.svg', home+'spider.svg', home+'images/cover.webp']);
   })());
 });
@@ -31,7 +31,7 @@ worker.addEventListener('fetch', event => {
   if(!navigation && !assets.has(url.pathname) && req.destination!=='image')return;
   event.respondWith((async()=>{
     const cache=await caches.open(cacheName);
-    if(assets.has(url.pathname) || url.pathname.match(/earth-(1610|928|65|616)\.svg$/)){
+    if(assets.has(url.pathname) || url.pathname.match(/earth-(1218|1610|928|65|616)\.svg$/)){
       const match=await cache.match(req);
       if(match)return match;
     }
