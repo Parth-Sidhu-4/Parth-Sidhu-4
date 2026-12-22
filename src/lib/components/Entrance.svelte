@@ -58,9 +58,10 @@
     d.prompt=false;
     d.pickHour(new Date().getHours());
     opening=false;
-    coverNumber++;
+    if(gate.open)coverNumber++;
     await tick();
-    if(!gate?.isConnected)return;
+    if(!gate?.isConnected || !navigator.onLine)return;
+    delete document.documentElement.dataset.cover;
     if(!gate.open)gate.showModal();
     theme.currentTime=0;
     theme.loop=true;
@@ -68,6 +69,7 @@
     playTheme();
   }
   onMount(()=>{
+    if(!navigator.onLine){delete document.documentElement.dataset.cover;return;}
     theme=new Audio();
     theme.preload='none';
     theme.src=base+'/entrance.mp3';
@@ -148,19 +150,20 @@
 </dialog>
 <style>
   dialog{--paper:#fcf5e9;--ink:#0a0908;--sans:'Roboto Condensed',Arial,sans-serif;--display:'Anton',Impact,sans-serif;--mono:'IBM Plex Mono',monospace;box-sizing:border-box;font-family:var(--sans);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:24px 0;border:0;color:var(--ink);background:radial-gradient(#ffffff16 1px,transparent 1.4px) 0 0/6px 6px,radial-gradient(ellipse at center,#38222b,#100f14 70%);perspective:1500px;overflow:auto}
+  :global(html[data-cover="pending"]) dialog:not([open]){display:flex;z-index:50;pointer-events:none}
   dialog[open]{display:flex}
   dialog::backdrop{background:#100f14}
   .book{position:relative;width:min(89vw,62svh,570px);min-width:min(310px,90vw);margin:auto;padding:clamp(9px,1.6vh,16px);background:linear-gradient(90deg,#0003,transparent 1.5%,#0002 2%,transparent 3%),var(--paper);box-shadow:0 0 0 3px black,4px 4px #faf0df,7px 7px black,10px 10px #df2624,20px 25px 50px #000b;transform:rotate(-2deg);transform-origin:left center;container-type:inline-size}
   .edition,.track,button,label{display:flex;align-items:center;gap:2cqw}
   .edition{font:bold clamp(12px,3.45cqw,19px) var(--mono);border-block:2px solid;min-height:40px}
   .edition bdi{text-transform:uppercase}
-  .edition img{width:8cqw}
+  .edition img{width:8cqw;aspect-ratio:1}
   .edition b{background:black;color:white;padding:1cqw}
   label{position:relative;margin-left:auto;font:600 clamp(13px,3.5cqw,18px) var(--sans);min-height:38px;gap:1cqw;max-width:44%}
   label:focus-within{outline:2px solid var(--red)}
   label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-  .title{display:block;width:100%;margin:2.8cqw 0}
+  .title{display:block;width:100%;aspect-ratio:501/66;margin:2.8cqw 0}
   .panel{position:relative;border:3px solid;overflow:hidden}
   .theme{position:absolute;top:9px;right:10px;width:46px;height:46px;min-height:0;border-radius:50%;padding:5px;background:#ffce32;border:3px solid #100e0d;box-shadow:2px 2px #111,-2px -1px #00e3ef}
   .theme img{width:100%}

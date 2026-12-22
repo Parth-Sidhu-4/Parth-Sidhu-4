@@ -29,8 +29,26 @@
   }
   onMount(()=>{
     box.showModal();
-    window.addEventListener('online',check);
-    return ()=>{controller?.abort();window.removeEventListener('online',check);box.close()};
+    // Firefox can update navigator.onLine without emitting an online event.
+    // Poll the local flag only. Never issue recurring network requests.
+    let offline=!navigator.onLine;
+    const connected=()=>{offline=false;void check()};
+    const monitor=setInterval(()=>{
+      if(!navigator.onLine)offline=true;
+      else if(offline)connected();
+    },1000);
+    window.addEventListener('online',connected);
+    // A connection can return between receiving fallback HTML and hydration.
+    if(navigator.onLine && location.pathname!==base+'/offline/'){
+      try{
+        const last=Number(sessionStorage.getItem('almanacRetry'));
+        if(Date.now()-last>15000){
+          sessionStorage.setItem('almanacRetry',String(Date.now()));
+          void check();
+        }
+      }catch{}
+    }
+    return ()=>{controller?.abort();clearInterval(monitor);window.removeEventListener('online',connected);box.close()};
   });
 </script>
 <dialog bind:this={box} aria-labelledby="blackout" lang={lang.tag} dir="ltr" oncancel={(e)=>e.preventDefault()}>

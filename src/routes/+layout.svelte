@@ -7,12 +7,10 @@
   import Offline from '$lib/components/Offline.svelte';
   const fallback=$derived('offlineCover' in page.data);
   let disconnected=$state(false);
-  let ready=$state(false);
   let skipEntrance=$state(false);
   onMount(()=>{
     const lost=()=>{skipEntrance=deck.entered;disconnected=true};
     disconnected=!navigator.onLine;
-    ready=true;
     window.addEventListener('offline',lost);
     return ()=>window.removeEventListener('offline',lost);
   });
@@ -25,7 +23,7 @@
   const deck=setContext('mixtape',new Deck());
 </script>
 {@render children()}
-{#if ready && !fallback}
+{#if !fallback}
   {#if disconnected}
     <Offline resume={()=>disconnected=false}/>
   {:else if !skipEntrance}
