@@ -4,7 +4,7 @@
   "tools": "Python, MUSIC, LCMV",
   "url": "https://github.com/Parth-Sidhu-4/uav-rf-beamforming",
   "art": 0,
-  "order": 10,
+  "order": 11,
   "card": "UAV RF Beamforming",
   "title": {
     "en": "RF Communication Resilience Enhancement for UAV Missions",
