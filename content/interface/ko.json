@@ -41,5 +41,15 @@
   "print": "인쇄 또는 PDF 저장",
   "close": "닫기",
   "explore": "프로젝트",
-  "files": "프로젝트"
+  "files": "프로젝트",
+  "earth": "지구-1218",
+  "enter": "지구-1218 입장",
+  "shimla": "심라의 산자락에서!",
+  "music_notice": "YouTube 플레이어까지 스크롤하면 소리가 켜진 상태로 음악이 재생됩니다. YouTube는 IP 주소와 기기 정보를 수신하며 쿠키를 설정할 수 있습니다.",
+  "privacy": "개인정보 보호",
+  "language": "언어",
+  "mute": "음악 음소거",
+  "unmute": "음악 음소거 해제",
+  "play": "재생",
+  "pause": "일시정지"
 }

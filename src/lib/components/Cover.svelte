@@ -66,7 +66,7 @@
 <section class={['hero', { translated: locale !== 'en' }]}>
   <div class="identity" dir="ltr">
     <div class="file">
-      <span aria-hidden="true"></span>PERSONNEL FILE
+      <span aria-hidden="true"></span><bdi>{t.earth}</bdi>
     </div>
     <h1 aria-label="Parth Sidhu">PARTH <br />SIDHU<i></i></h1>
   </div>

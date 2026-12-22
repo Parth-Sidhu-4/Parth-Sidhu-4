@@ -41,5 +41,15 @@
   "print": "Stampa o salva in PDF",
   "close": "Chiudi",
   "explore": "Progetti",
-  "files": "Progetti"
+  "files": "Progetti",
+  "earth": "Terra-1218",
+  "enter": "Entra nella Terra-1218",
+  "shimla": "Dalle colline di Shimla!",
+  "music_notice": "La musica parte con l’audio attivo quando raggiungi il player di YouTube. YouTube riceve il tuo indirizzo IP e i dati del dispositivo e può impostare cookie.",
+  "privacy": "Privacy",
+  "language": "Lingua",
+  "mute": "Disattiva l’audio",
+  "unmute": "Riattiva l’audio",
+  "play": "Riproduci",
+  "pause": "Pausa"
 }

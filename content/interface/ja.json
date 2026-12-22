@@ -41,5 +41,15 @@
   "print": "印刷またはPDF保存",
   "close": "閉じる",
   "explore": "プロジェクト",
-  "files": "プロジェクト"
+  "files": "プロジェクト",
+  "earth": "アース-1218",
+  "enter": "アース-1218に入る",
+  "shimla": "シムラーの丘から！",
+  "music_notice": "YouTube プレーヤーまでスクロールすると、音声オンで音楽が流れます。YouTube は IP アドレスと端末情報を受け取り、Cookie を設定する場合があります。",
+  "privacy": "プライバシー",
+  "language": "言語",
+  "mute": "音楽をミュート",
+  "unmute": "音楽のミュートを解除",
+  "play": "再生",
+  "pause": "一時停止"
 }

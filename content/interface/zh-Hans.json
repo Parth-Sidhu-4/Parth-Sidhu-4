@@ -41,5 +41,15 @@
   "print": "打印或保存为 PDF",
   "close": "关闭",
   "explore": "项目",
-  "files": "项目"
+  "files": "项目",
+  "earth": "地球-1218",
+  "enter": "进入地球-1218",
+  "shimla": "来自西姆拉的群山！",
+  "music_notice": "滚动到 YouTube 播放器时，音乐将自动有声播放。YouTube 会接收你的 IP 地址和设备信息，并可能设置 Cookie。",
+  "privacy": "隐私",
+  "language": "语言",
+  "mute": "音乐静音",
+  "unmute": "取消音乐静音",
+  "play": "播放",
+  "pause": "暂停"
 }

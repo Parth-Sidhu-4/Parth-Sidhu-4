@@ -41,5 +41,15 @@
   "print": "Yazdır veya PDF kaydet",
   "close": "Kapat",
   "explore": "Projeler",
-  "files": "Projeler"
+  "files": "Projeler",
+  "earth": "Dünya-1218",
+  "enter": "Dünya-1218’e gir",
+  "shimla": "Shimla tepelerinden!",
+  "music_notice": "YouTube oynatıcısına geldiğinizde müzik sesli olarak başlar. YouTube IP adresinizi ve cihaz bilgilerinizi alır ve çerez yerleştirebilir.",
+  "privacy": "Gizlilik",
+  "language": "Dil",
+  "mute": "Müziğin sesini kapat",
+  "unmute": "Müziğin sesini aç",
+  "play": "Oynat",
+  "pause": "Duraklat"
 }

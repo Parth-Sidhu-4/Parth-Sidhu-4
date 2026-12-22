@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { deck } from '$lib/music.svelte';
+  const soundtrack = deck();
   import { browser } from '$app/environment';
   import '../../style.css';
   import { onMount } from 'svelte';
@@ -24,14 +26,11 @@
   } from '@lucide/svelte';
   import {
     nav,
-    en,
     languages,
-    loadLocale,
     writing,
     projects,
     socials,
     email,
-    type Dictionary,
   } from '$lib/catalog';
   import SearchHead from '$lib/components/SearchHead.svelte';
   import Mixtape from '$lib/components/Mixtape.svelte';
@@ -41,8 +40,10 @@
   import SkillWeb from '$lib/components/SkillWeb.svelte';
   import { page } from '$app/state';
   import Reader from '$lib/components/Reader.svelte';
-  let locale = $state('en');
-  let t = $state<Dictionary>(en);
+  import {language} from '$lib/language.svelte';
+  const lang=language();
+  const locale=$derived(lang.code);
+  const t=$derived(lang.words);
   let selected = $state('');
   function readFileQuery() {
     selected = new URL(location.href).searchParams.get('file') || '';
@@ -70,7 +71,7 @@
     selected = '';
   }
   $effect(() => {
-    if (valid && dialog) {
+    if (valid && dialog && soundtrack.entered) {
       const target = dialog;
       target.showModal();
       return () => target.close();
@@ -81,27 +82,6 @@
   const active = $derived(data.section);
   const href = (id: string) =>
     base + '/' + (id === 'writing' ? 'writing/' : '#' + id);
-  let error = $state(false);
-  let pending = 0;
-  async function switchLanguage(code: string) {
-    const lang = languages.find((l) => l.code === code);
-    if (!lang) return;
-    const request = ++pending;
-    try {
-      const words = await loadLocale(code);
-      if (request !== pending) return;
-      t = words;
-      locale = code;
-      error = false;
-      document.documentElement.lang = code === 'bj' ? 'bho' : code;
-      document.documentElement.dir = lang.rtl ? 'rtl' : 'ltr';
-      try {
-        localStorage.setItem('portfolioLanguage', code);
-      } catch {}
-    } catch {
-      error = true;
-    }
-  }
   afterNavigate(() => {
     readFileQuery();
     menu = false;
@@ -116,10 +96,6 @@
             : t[nav.find(([key]) => key === active)?.[1] || 'nav_home'])),
   );
   onMount(() => {
-    try {
-      const code = localStorage.getItem('portfolioLanguage');
-      if (code) void switchLanguage(code);
-    } catch {}
     const id = new URL(location.href).searchParams.get('file');
     if (id && writing.some((w) => w.id === id) && active !== 'writing')
       void goto(href('writing') + '?file=' + id, { replaceState: true });
@@ -175,11 +151,11 @@
     <label class="language">
       <Globe strokeWidth={1.6} /><span>{locale}</span><ChevronDown />
       <select
-        aria-label="Language"
+        aria-label={t.language}
         value={locale}
         onchange={(e) => {
           menu = false;
-          void switchLanguage(e.currentTarget.value);
+          void lang.select(e.currentTarget.value);
         }}
       >
         {#each languages as language}
@@ -203,7 +179,7 @@
       {#if menu}<X />{:else}<Menu />{/if}
     </button>
   </header>
-  {#if error}<p role="alert">
+  {#if lang.error}<p role="alert">
       Unable to load this language. Please try again.
     </p>{/if}
   <main>

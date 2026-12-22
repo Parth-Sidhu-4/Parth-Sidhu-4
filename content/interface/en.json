@@ -41,5 +41,15 @@
   "print": "Print or save PDF",
   "close": "Close",
   "explore": "Explore projects",
-  "files": "Project files"
+  "files": "Project files",
+  "earth": "Earth-1218",
+  "enter": "Enter Earth-1218",
+  "shimla": "From the hills of Shimla!",
+  "music_notice": "Music starts with sound when you reach the YouTube player. YouTube receives your IP address and device data and may set cookies.",
+  "privacy": "Privacy",
+  "language": "Language",
+  "mute": "Mute music",
+  "unmute": "Unmute music",
+  "play": "Play",
+  "pause": "Pause"
 }

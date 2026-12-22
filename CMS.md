@@ -11,6 +11,6 @@ For local development use Node 22, npm ci and npm run dev. Run npm run check and
 
 ## Cover and turntable
 
-The first visit to the homepage in a tab opens the cover. Escape enters silently. Shared links with a query or fragment bypass the cover. Opening hours in the Mixtape collection use the visitor’s local clock. The most recent start hour wins, including across midnight. Leave an hour empty to keep a song in the queue without making it an opening track. Choose a six-digit hex colour for each record label.
+The localized cover opens on each page load, including shared links, except the direct privacy link. Enter or Escape opens the site. Internal navigation keeps the cover closed. Opening hours in the Mixtape collection use the visitor’s local clock. The most recent start hour wins, including across midnight. Leave an hour empty to keep a song in the queue without making it an opening track. Choose a six-digit hex colour for each record label.
 
-The player loads after opt-in. Browser playback restrictions may require pressing Play inside YouTube. Drag the tonearm to seek or focus it and use the arrow keys in five-second steps. Home and End jump to the beginning and end.
+After entry, the homepage loads YouTube when the player comes into view. Playback starts with sound unless the visitor has muted it. Browser playback restrictions may require pressing Play inside YouTube. Drag the tonearm to seek or focus it and use the arrow keys in five-second steps. Home and End jump to the beginning and end.

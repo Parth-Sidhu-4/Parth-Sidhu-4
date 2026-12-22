@@ -3,6 +3,7 @@ import {tracks} from './data/music.json';
 
 export class Deck {
   index = $state(0);
+  entered = $state(false);
   enabled = $state(false);
   muted = $state(false);
   playing = $state(false);

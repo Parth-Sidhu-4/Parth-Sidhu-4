@@ -6,13 +6,17 @@
   const d=deck();
   type Player={getCurrentTime():number;getDuration():number;seekTo(seconds:number,allow:boolean):void;mute():void;unMute():void;isMuted():boolean;pauseVideo():void;playVideo():void;destroy():void};
   type API={Player:new(el:HTMLIFrameElement,options:object)=>Player};
-  const pref='almanac-youtube';
-  let remember=$state(false),ready=$state(false),failed=$state(false);
+  import {language} from '$lib/language.svelte';
+  const lang=language();
+  const t=$derived(lang.words);
+  let targetArea=$state<HTMLDivElement>();
+  let loaded=$state(false);
+  let ready=$state(false),failed=$state(false);
   let frame=$state<HTMLIFrameElement>(), player:Player|undefined;
   let timeout:number, poll:number;
   let blocked=$state(false);
 
-  const label=$derived(!d.enabled?'Music settings':d.muted?'Unmute music':'Mute music');
+  const label=$derived(!d.enabled?'Music settings':d.muted?t.unmute:t.mute);
 
   function playback(){
     if(!player||!ready)return;
@@ -20,7 +24,7 @@
     else {blocked=false;player.playVideo()}
   }
   onMount(()=>{
-    try { if(!document.querySelector('dialog[open]') && localStorage.getItem(pref)==='muted'){remember=true;enable(true)} } catch {}
+
     d.disable=disable;
     return ()=>{d.disable=()=>{};d.prompt=false;reset()};
   });
@@ -29,14 +33,14 @@
     player?.destroy(); player=undefined;blocked=false;ready=false;d.playing=false;failed=false;
   }
   function disable(){
-    d.enabled=false;remember=false;d.prompt=false;
-    try{localStorage.removeItem(pref)}catch{}
-  }
-  function enable(muted=false){
-    d.muted=muted;d.enabled=true;d.prompt=false;
+    d.enabled=false;loaded=false;d.prompt=false;
 
-    if(!muted)tick().then(()=>frame?.scrollIntoView({block:'center'}));
-    if(remember)try{localStorage.setItem(pref,'muted')}catch{}
+  }
+  function enable(){
+    d.muted=false;d.enabled=true;d.prompt=false;
+
+    tick().then(()=>targetArea?.scrollIntoView({block:'center'}));
+
   }
   function toggle(){
     if(!d.enabled){d.prompt=!d.prompt;return}
@@ -46,7 +50,15 @@
   }
   
   $effect(()=>{
-    if(!d.enabled)return;
+    if(!d.entered||!d.enabled||!targetArea||loaded)return;
+    const visibility=new IntersectionObserver(([entry])=>{
+      if(entry.intersectionRatio>.5)loaded=true;
+    },{threshold:[.51]});
+    visibility.observe(targetArea);
+    return ()=>visibility.disconnect();
+  });
+  $effect(()=>{
+    if(!d.enabled||!loaded)return;
     const id=d.song.video;
     let live=true;
     let observer:IntersectionObserver|undefined;
@@ -100,16 +112,16 @@
   });
 </script>
   {#if d.enabled}
-    <div class="dock video" id="mixtape-video" dir="ltr" lang="en">
+    <div class="dock video" id="mixtape-video" bind:this={targetArea} dir="ltr" lang={lang.tag}>
       <div class="row">
-        <button class={['transport',{blocked}]} aria-label={d.playing?'Pause song':'Play song'} disabled={!ready} onclick={playback}>
+        <button class={['transport',{blocked}]} aria-label={d.playing?t.pause:t.play} disabled={!ready} onclick={playback}>
           {#if d.playing}<Pause size={16} fill="currentColor"/>{:else}<Play size={16} fill="currentColor"/>{/if}
         </button>
         {#if failed}<a href={'https://youtu.be/'+d.song.video} target="_blank" rel="noopener">Open on YouTube</a>{/if}
       </div>
-      {#key d.song.video}
+      {#if loaded}{#key d.song.video}
         <iframe bind:this={frame} title={'YouTube • '+d.song.title} src={'https://www.youtube-nocookie.com/embed/'+d.song.video+'?enablejsapi=1&controls=0&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      {/key}
+      {/key}{:else}<div class="waiting" aria-hidden="true"><img src={base+'/spider.svg'} alt="" /></div>{/if}
 
     </div>
   {/if}
@@ -118,7 +130,7 @@
     <div class="dock consent">
       <div class="row"><b>{d.song.title}</b><button aria-label="Close" onclick={()=>d.prompt=false}><X/></button></div>
       <p>YouTube receives your IP and device data and may set cookies. <a href={base+'/credits/#part-7'} onclick={()=>d.prompt=false}>Privacy</a></p>
-      <label><input type="checkbox" bind:checked={remember}/> Start muted on future visits</label>
+
       <button class="go" onclick={()=>enable()}><Play size={16}/> Enable YouTube &amp; play</button>
     </div>
   {/if}
@@ -148,8 +160,10 @@
   .row>a,.row>b{margin-right:auto;padding-left:6px}
   .row button{display:grid;place-items:center;width:38px;height:38px}
   .consent{padding:10px}
-  label,p{display:block;padding:8px}
+  p{display:block;padding:8px}
   .go{padding:10px;background:var(--red);color:white;font-weight:bold;width:100%;justify-content:center}
+  .waiting{height:200px;display:grid;place-items:center}
+  .waiting img{width:40px}
   .video{width:100%;padding:0 6px 6px;border:0;box-shadow:none;font-weight:bold}
   .video iframe,.video .row{max-width:356px;margin:auto}
   .video .row{justify-content:center;padding:4px 0}

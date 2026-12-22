@@ -48,3 +48,12 @@ console.log(
   'pieces of writing.',
 );
 for (const {icon} of json('data/socials')) assert(existsSync('static'+icon));
+
+for (const { code } of langs) {
+  const ui = JSON.parse(read('content/interface/' + code + '.json', 'utf8'));
+  for (const key of ['earth', 'enter', 'shimla', 'music_notice', 'privacy', 'language', 'mute', 'unmute', 'play', 'pause']) {
+    assert.ok(ui[key]?.trim(), code + ' missing ' + key);
+  }
+  assert.match(ui.earth, /1218/);
+  assert.match(ui.enter, /1218/);
+}
