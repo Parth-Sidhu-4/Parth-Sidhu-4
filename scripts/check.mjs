@@ -8,9 +8,13 @@ const projects = json('data/projects'),
   langs = json('data/languages');
 const profile = JSON.parse(read('content/profile.json', 'utf8'));
 for (const { code } of langs) {
-  for (const key of ['about_opening', 'about_story', 'about_poet', 'about_closing']) {
+  for (const key of ['lead', 'about_opening', 'about_story', 'about_poet', 'about_closing']) {
     assert.ok(profile[key][code]?.trim(), code + ' missing ' + key);
   }
+}
+for (const { code } of langs) {
+  assert.doesNotMatch(profile.lead[code], /[|｜]/, code + ' still uses a legacy tagline');
+  assert.equal(json('locales/' + code).lead, profile.lead[code].trim());
 }
 const all = [...projects, ...writing];
 assert.equal(new Set(all.map((x) => x.id)).size, all.length);
