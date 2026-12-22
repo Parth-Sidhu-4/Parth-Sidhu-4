@@ -1,7 +1,7 @@
 <script lang="ts">
   import {onMount,tick} from 'svelte';
   import {base} from '$app/paths';
-  import {ArrowRight,Disc3,Globe,ChevronDown} from '@lucide/svelte';
+  import {Volume2,VolumeX,ArrowRight,Disc3,Globe,ChevronDown} from '@lucide/svelte';
   import {deck} from '$lib/music.svelte';
   import {languages} from '$lib/catalog';
   import {language} from '$lib/language.svelte';
@@ -13,7 +13,37 @@
   let timer:ReturnType<typeof setTimeout>;
   let coverNumber=$state(0);
 
+  let theme:HTMLAudioElement;
+  let blocked=$state(false);
+  const soundLabel=$derived(blocked?t.play:d.muted?t.unmute:t.mute);
+
+  // The audio lives outside the keyed cover so closing it never cuts a bar short.
+  function playTheme(){
+    blocked=false;
+    d.introActive=true;
+    theme.play().catch(()=>{
+      if(!theme.paused)return;
+      blocked=true;
+      d.introActive=false;
+    });
+  }
+  function toggleTheme(){
+    if(blocked || theme.paused){
+      d.muted=false;
+      theme.muted=false;
+      playTheme();
+    }else{
+      d.muted=!d.muted;
+      theme.muted=d.muted;
+    }
+  }
+  $effect(()=>{const muted=d.muted; if(theme)theme.muted=muted});
+  function retry(){
+    if(gate.open && !opening && blocked && !d.muted)playTheme();
+  }
+
   async function show(){
+    clearTimeout(timer);
     // Keep the privacy notice linked from the cover directly accessible.
     if(location.pathname===base+'/credits/' && location.hash==='#part-7'){
       d.entered=true;
@@ -27,17 +57,27 @@
     opening=false;
     coverNumber++;
     await tick();
-    if(gate?.isConnected&&!gate.open)gate.showModal();
+    if(!gate?.isConnected)return;
+    if(!gate.open)gate.showModal();
+    theme.currentTime=0;
+    theme.loop=true;
+    theme.muted=false;
+    playTheme();
   }
   onMount(()=>{
+    theme=new Audio(base+'/entrance.mp3');
+    theme.onended=theme.onerror=()=>{d.introActive=false};
+    window.addEventListener('click',retry);
     void show();
     const restore=(event:PageTransitionEvent)=>{if(event.persisted)void show()};
     window.addEventListener('pageshow',restore);
-    return ()=>{clearTimeout(timer);window.removeEventListener('pageshow',restore)};
+    return ()=>{theme.pause();window.removeEventListener('click',retry);clearTimeout(timer);window.removeEventListener('pageshow',restore)};
   });
   function enter(){
     if(opening)return;
     opening=true;
+    theme.loop=false;
+    if(theme.paused && !d.muted)playTheme();
     const finish=()=>{
       gate.close();
       d.entered=true;
@@ -117,6 +157,10 @@
           </g>
         </svg>
         <div class="shout" dir="auto">{t.shimla}</div>
+        <button class="theme" aria-label={soundLabel} title={soundLabel} onclick={toggleTheme}>
+          <img src={base+'/spider.svg'} alt=""/>
+          {#if blocked || d.muted}<VolumeX size={25}/>{:else}<Volume2 size={25}/>{/if}
+        </button>
         <i aria-hidden="true"></i>
       </div>
       <div class="track"><Disc3 size={18}/><div><b>{d.song.title}</b> · {d.song.artist}</div></div>
@@ -144,6 +188,10 @@
   select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
   .title{display:block;width:100%;margin:2.8cqw 0}
   .panel{position:relative;border:3px solid;overflow:hidden}
+  .theme{position:absolute;top:9px;right:10px;width:46px;height:46px;min-height:0;border-radius:50%;padding:5px;background:#ffce32;border:3px solid #100e0d;box-shadow:2px 2px #111,-2px -1px #00e3ef}
+  .theme img{width:100%}
+  .theme :global(svg){position:absolute;right:-7px;bottom:-5px;border-radius:50%;background:#111;color:white;padding:3px;border:1px solid white}
+  .theme:focus-visible{outline:3px solid white;outline-offset:3px}
   .panel svg{display:block;width:100%}
   .shout{position:absolute;bottom:6%;left:4%;background:#ffce32;font:italic 4.3cqw/1.15 var(--display);padding:1.4cqw 3cqw;border:2px solid;box-shadow:3px 3px;transform:rotate(-5deg);max-width:58%;text-transform:uppercase;text-wrap:balance}
   dialog:not([lang="en"]) .shout{font:italic 700 4.3cqw/1.3 var(--sans)}

@@ -50,7 +50,7 @@
   }
   
   $effect(()=>{
-    if(!d.entered||!d.enabled||!targetArea||loaded)return;
+    if(d.introActive||!d.entered||!d.enabled||!targetArea||loaded)return;
     const visibility=new IntersectionObserver(([entry])=>{
       if(entry.intersectionRatio>.5)loaded=true;
     },{threshold:[.51]});
