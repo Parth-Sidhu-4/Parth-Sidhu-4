@@ -56,7 +56,11 @@
   <article bind:offsetHeight={height} dir={lang.info.rtl?'rtl':'ltr'}>
     <header dir="ltr"><img src={base+'/mark.svg'} alt=""/><img src={base+'/almanac.svg'} alt="Parth’s Almanac"/><b>#Ø</b></header>
     <div class={["sky",{busy}]}>
-      <img class="planet" src={base+'/earth-1218.svg'} alt=""/>
+      <div class="planet" aria-hidden="true">
+        <img src={base+'/earth-1218.svg'} alt=""/>
+        <img class="tear amber" src={base+'/earth-1218.svg'} alt=""/>
+        <img class="tear violet" src={base+'/earth-1218.svg'} alt=""/>
+      </div>
       <svg aria-hidden="true" viewBox="0 0 400 200" fill="none" stroke="#e8dfce">
         <path d="M-10 15 Q44 66 135 95l-11 -15m11 15-18 3M410 185Q340 170 265 111l6 16m-6-16 17-2" stroke-width="2"/>
         <path d="M-10 25Q44 68 125 92M410 172Q340 163 270 116"/>
@@ -93,8 +97,21 @@
   p{color:#100d16;margin:6px auto 14px;max-width:33ch;font:500 clamp(17px,2vw,20px)/1.4 var(--sans)}
   button{box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background:#bd1420;color:white;width:100%;border:2px solid black;min-height:48px;padding:8px;font:700 20px/1.3 var(--sans)}
   button:focus-visible{outline:3px solid black;outline-offset:2px}
-  @media(prefers-reduced-motion:no-preference){.busy .planet{animation:scan .45s steps(3) infinite}button:disabled :global(svg){animation:spin .8s linear infinite}}
-  @keyframes scan{50%{transform:translateX(4px);filter:brightness(1.6)}}
+  .planet img{position:absolute;inset:0;width:100%;height:100%}
+  .tear{display:none;mix-blend-mode:screen}
+  @media(prefers-reduced-motion:no-preference){
+    .tear{display:block;animation:dropout 3.7s steps(1,end) infinite}
+    .amber{filter:grayscale(1) brightness(2) sepia(1) saturate(3);--shift:8%}
+    .violet{filter:grayscale(1) brightness(2) sepia(1) saturate(4) hue-rotate(210deg);--shift:-7%;animation-delay:-.06s}
+    .busy .tear{animation-duration:1.3s}
+    button:disabled :global(svg){animation:spin .8s linear infinite}
+  }
+  @keyframes dropout{
+    0%,12%,19%,55%,81%,100%{opacity:0}
+    4%,73%{opacity:.94;transform:translateX(var(--shift));clip-path:polygon(0 18%,100% 18%,100% 23%,0 23%,0 42%,100% 42%,100% 54%,0 54%,0 68%,100% 68%,100% 70%,0 70%)}
+    8%,49%,77%{opacity:.84;transform:translateX(calc(-.7 * var(--shift)));clip-path:polygon(0 32%,100% 32%,100% 39%,0 39%,0 58%,100% 58%,100% 62%,0 62%,0 75%,100% 75%,100% 84%,0 84%)}
+    16%,52%{opacity:1;transform:translateX(var(--shift));clip-path:inset(48% 0 48%)}
+  }
   @keyframes spin{to{transform:rotate(1turn)}}
   @media(max-height:520px){article{width:min(84vw,335px);padding:9px}.sky{aspect-ratio:3}p{font-size:16px;margin:4px auto}h1:lang(en){font-size:26px}}
 </style>
