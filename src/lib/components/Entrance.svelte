@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Multiverse from './Multiverse.svelte';
   import {onMount,tick} from 'svelte';
   import {base} from '$app/paths';
   import {Volume2,VolumeX,ArrowRight,Disc3,Globe,ChevronDown} from '@lucide/svelte';
@@ -11,6 +12,7 @@
   let gate:HTMLDialogElement;
   let opening=$state(false);
   let timer:ReturnType<typeof setTimeout>;
+  let bookHeight=$state(0);
   let coverNumber=$state(0);
 
   let theme:HTMLAudioElement;
@@ -90,41 +92,9 @@
 
 <dialog bind:this={gate} aria-label={t.enter} dir="ltr" lang={lang.tag}
   class={{opening}} oncancel={(e)=>{e.preventDefault();enter()}}>
-  <img class="web" src={base+'/web.svg'} alt="" />
-  <img class="web opposite" src={base+'/web.svg'} alt="" />
-  <svg class="worlds" viewBox="0 0 1400 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <pattern id="mesh" width="11" height="11" patternUnits="userSpaceOnUse">
-        <path d="M0 11L11 0" stroke="#ee355a" stroke-width="2"/>
-      </pattern>
-      <g id="node">
-        <circle r="41" fill="#170e18" stroke="currentColor"/>
-        <circle r="35" fill="url(#mesh)" opacity=".42"/>
-        <ellipse rx="59" ry="12" transform="rotate(-32)" stroke="currentColor"/>
-        <path d="M-52 0h104M0-50v100" stroke="currentColor" stroke-dasharray="5 5"/>
-      </g>
-    </defs>
-    <g fill="none" stroke-linecap="round">
-      <g stroke="#ee355a" opacity=".55">
-        <path d="M-40 180L268 310 419 272 696 420 993 577 1176 508 1444 635M-40 182L245 327 419 272 695 439 992 555 1176 508 1437 660"/>
-        <path d="M268 310L304 478 155 655 88 886M155 655L410 602 700 420 962 272 1200 150 1450 208M1200 150L1176 508 1040 800"/>
-        <path d="M0 480L155 655 268 310 355 90 700 420 1145 764 1176 508 1430 290" stroke-dasharray="3 6"/>
-      </g>
-      <g stroke="#00d9ee" opacity=".38">
-        <path d="M-20 720L155 655 405 607 696 420 963 275 1200 150 1440 211M268 310L388 460 155 655M1200 150L1060 388 1176 508"/>
-      </g>
-      <use href="#node" x="268" y="310" color="#ec3458"/>
-      <use href="#node" x="1176" y="508" color="#f0405e"/>
-      <use href="#node" x="1200" y="150" color="#36d7dc" transform="translate(300 37.5) scale(.75)"/>
-      <use href="#node" x="155" y="655" color="#38d7da" transform="translate(46.5 196.5) scale(.7)"/>
-    </g>
-    <g font-family="monospace" font-size="15" fill="#ded5c7" letter-spacing="2">
-      <text x="228" y="378">[ 1610 ]</text><text x="1138" y="574">[ 616 ]</text>
-      <text x="1171" y="202">[ 65 ]</text><text x="119" y="707">[ 928 ]</text>
-    </g>
-  </svg>
+  <Multiverse earth={t.earth} {bookHeight} />
   {#key coverNumber}
-    <div class="book">
+    <div class="book" bind:offsetHeight={bookHeight}>
       <div class="edition">
         <img src={base+'/mark.svg'} alt=""/>
         <bdi>{t.earth}</bdi><b>#01</b>
@@ -173,9 +143,6 @@
   dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:24px 0;border:0;color:var(--ink);background:radial-gradient(#ffffff16 1px,transparent 1.4px) 0 0/6px 6px,radial-gradient(ellipse at center,#38222b,#100f14 70%);perspective:1500px;overflow:auto}
   dialog[open]{display:flex}
   dialog::backdrop{background:#100f14}
-  .worlds{position:absolute;inset:0;width:100%;height:100%;opacity:.82;pointer-events:none}
-  .web{position:absolute;top:0;left:0;width:min(47vw,65vh);opacity:.23;filter:invert(1);pointer-events:none}
-  .opposite{inset:auto 0 0 auto;transform:rotate(180deg)}
   .book{position:relative;width:min(89vw,62svh,570px);min-width:min(310px,90vw);margin:auto;padding:clamp(9px,1.6vh,16px);background:linear-gradient(90deg,#0003,transparent 1.5%,#0002 2%,transparent 3%),var(--paper);box-shadow:0 0 0 3px black,4px 4px #faf0df,7px 7px black,10px 10px #df2624,20px 25px 50px #000b;transform:rotate(-2deg);transform-origin:left center;container-type:inline-size}
   .edition,.track,button,label{display:flex;align-items:center;gap:2cqw}
   .edition{font:bold clamp(12px,3.45cqw,19px) var(--mono);border-block:2px solid;min-height:40px}
@@ -224,5 +191,5 @@
   }
   @keyframes turn{30%{transform:rotate(0) scale(1.04);filter:drop-shadow(6px 0 cyan) drop-shadow(-6px 0 #f08)}100%{transform:rotateY(-105deg)}}
   @keyframes fade{60%{opacity:1}100%{opacity:0}}
-  @media(max-width:700px){.worlds{transform:rotate(90deg);width:100svh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg)}dialog{overflow-x:hidden}}
+  @media(max-width:700px){dialog{overflow-x:hidden}}
 </style>
