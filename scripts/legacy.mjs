@@ -48,3 +48,4 @@ writeFileSync('build/sitemap.xml', [
   '</urlset>',
   ''
 ].join('\n'));
+await import('./profiles.mjs');

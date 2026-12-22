@@ -2,7 +2,7 @@
   import { language } from '$lib/language.svelte';
   const lang = language();
   import site from '$lib/data/site.json';
-  import { socials } from '$lib/catalog';
+  import { person } from '$lib/person';
 
   let { writing, detail }: { writing: boolean; detail: string } = $props();
   const canonical = $derived(writing ? site.home + 'writing/' : site.home);
@@ -10,16 +10,6 @@
   const description = $derived(writing ? site.writingDescription : site.description);
   const customPreview = (site as {preview?: string}).preview;
   const preview = new URL(customPreview?.slice(1) || 'images/almanac-share.png',site.home).href;
-  const person = {
-    '@type': 'Person',
-    '@id': site.home + '#parth-sidhu',
-    name: site.name,
-    url: site.home,
-    image: new URL(lang.words.photo.slice(1),site.home).href,
-    sameAs: socials.filter(({ name }) => ['LinkedIn', 'GitHub'].includes(name)).map(({ url }) => url),
-    affiliation: { '@type': 'CollegeOrUniversity', name: 'Gati Shakti Vishwavidyalaya' },
-    knowsAbout: ['Wireless communications', '5G NR', 'Beamforming', 'Machine learning']
-  };
   const schema = $derived({
     '@context': 'https://schema.org',
     '@type': writing ? 'CollectionPage' : 'ProfilePage',

@@ -5,6 +5,7 @@
   import { language } from '$lib/language.svelte';
   import { projects, writing, en } from '$lib/catalog';
   import site from '$lib/data/site.json';
+  import { person } from '$lib/person';
   import Reader from '$lib/components/Reader.svelte';
   import type { PageData } from './$types';
   let { data }: { data: PageData } = $props();
@@ -19,7 +20,7 @@
     '@context':'https://schema.org',
     '@type':item?.type === 'article' ? 'Article' : 'CreativeWork',
     name:title, headline:title, description, url, inLanguage:item?.lang || 'en',
-    author:{'@type':'Person','@id':site.home+'#parth-sidhu',name:site.name,url:site.home},
+    author:person,
     ...(project ? {keywords:project.tools, about:project.category} : {})
   });
 </script>

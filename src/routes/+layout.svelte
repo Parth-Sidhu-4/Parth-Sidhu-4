@@ -3,6 +3,9 @@
   import {setContext,onMount} from 'svelte';
   import {Deck} from '$lib/music.svelte';
   import Entrance from '$lib/components/Entrance.svelte';
+  import { base } from "$app/paths";
+  import site from "$lib/data/site.json";
+  import { projects, writing } from "$lib/catalog";
   let {children}=$props();
   const lang=setContext('language',new Language());
   onMount(()=>lang.restore());
@@ -10,3 +13,35 @@
 </script>
 {@render children()}
 <Entrance />
+<svelte:head>
+  <link rel="alternate" type="text/plain" title="Parth Sidhu" href={site.home+'llms.txt'} />
+  <link rel="alternate" type="text/plain" title="Parth Sidhu · CV" href={site.home+'llms-full.txt'} />
+</svelte:head>
+<details class="directory" lang={lang.tag} dir={lang.info.rtl ? 'rtl' : 'ltr'}>
+  <summary>{lang.words.nav_home} / {lang.words.nav_projects} + {lang.words.nav_poems_articles}</summary>
+  <div>
+    <section>
+      <a href={base+'/#projects'}>{lang.words.nav_projects}</a>
+      {#each projects as p}
+        <a href={base+'/read/'+p.id+'/'}>{lang.words['project_'+p.id+'_title'] || p.title}</a>
+      {/each}
+    </section>
+    <section>
+      <a href={base+'/writing/'}>{lang.words.nav_poems_articles}</a>
+      {#each writing as w}
+        <a lang={w.lang} dir="auto" href={base+'/read/'+w.id+'/'}>{w.title}</a>
+      {/each}
+      <hr />
+      <a href={base+'/'}>{lang.words.nav_home}</a>
+      <a href={base+'/credits/'}>{lang.words.credits_privacy}</a>
+    </section>
+  </div>
+</details>
+<style>
+  .directory{max-width:1440px;margin:auto;padding:1rem max(6%,4rem) 5rem;color:var(--ink)}
+  summary{cursor:pointer;font:500 1rem var(--mono);border-top:2px solid;padding-top:1rem}
+  summary::marker,a:hover{color:var(--red)}
+  .directory div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:2rem;padding-top:1rem}
+  a{display:block;padding:.5rem 0;color:inherit;overflow-wrap:anywhere}
+  section a:first-child{font:1.35rem var(--display);color:var(--red)}
+</style>
