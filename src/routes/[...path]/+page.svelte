@@ -32,6 +32,7 @@
     projects,
     socials,
     email,
+    sectionTitle,
   } from '$lib/catalog';
   import SearchHead from '$lib/components/SearchHead.svelte';
   import Mixtape from '$lib/components/Mixtape.svelte';
@@ -217,7 +218,7 @@
       <Mixtape />
       <section class="block" id="contact">
         <div class="heading">
-          <h2><Mail />{t.nav_connect}</h2>
+          <h2><Mail />{sectionTitle(t, locale, 'nav_connect')}</h2>
           <a class="line-link" href={href('index')}>{t.nav_home}<ArrowUp /></a>
         </div>
         <div class="contact">

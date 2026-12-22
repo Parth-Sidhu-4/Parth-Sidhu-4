@@ -34,6 +34,7 @@ const comicTitles = {
   experience_heading: 'Field Missions',
   education_heading: 'Origin story',
   skills_heading: 'Web of Powers',
+  nav_connect: 'Open a Portal',
 };
 export function sectionTitle(t: Dictionary, locale: string, key: keyof typeof comicTitles) {
   return locale === 'en' ? comicTitles[key] + ' - ' + t[key] : t[key];
