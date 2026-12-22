@@ -183,8 +183,8 @@
   }
   @keyframes inkSplit {
     0%,100% {filter:none}
-    24% {filter:drop-shadow(-5px 2px #ff1263) drop-shadow(4px -2px #00baff)}
-    59% {filter:drop-shadow(3px 0 #42d5ff) drop-shadow(-2px 1px #ff3545)}
+    24% {filter:drop-shadow(-5px 2px #dc3570) drop-shadow(4px -2px #269fd9)}
+    59% {filter:drop-shadow(3px 0 #5ebfdf) drop-shadow(-2px 1px #e1535e)}
     81% {filter:none}
   }
   @keyframes shoot {
