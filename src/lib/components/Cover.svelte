@@ -16,6 +16,38 @@
     locale,
     open,
   }: { t: Dictionary; locale: string; open: (id: string) => void } = $props();
+  const availability: Record<string,string> = {
+    "en": "Looking for opportunities",
+    "hi": "नए अवसरों की तलाश में",
+    "pa": "ਨਵੇਂ ਮੌਕਿਆਂ ਦੀ ਭਾਲ ਵਿੱਚ",
+    "pa-Arab": "نویں موقعیاں دی تلاش وچ",
+    "ur": "نئے مواقع کی تلاش میں",
+    "gu": "નવી તકોની શોધમાં",
+    "or": "ନୂଆ ସୁଯୋଗ ଖୋଜୁଛି",
+    "bj": "नया मौका के तलाश में बानी",
+    "bn": "নতুন সুযোগ খুঁজছি",
+    "mr": "नव्या संधींच्या शोधात",
+    "ta": "புதிய வாய்ப்புகளைத் தேடுகிறேன்",
+    "te": "కొత్త అవకాశాల కోసం చూస్తున్నాను",
+    "ml": "പുതിയ അവസരങ്ങൾ തേടുന്നു",
+    "kn": "ಹೊಸ ಅವಕಾಶಗಳನ್ನು ಹುಡುಕುತ್ತಿದ್ದೇನೆ",
+    "sd": "نون موقعن جي ڳولا ۾",
+    "zh-Hans": "正在寻找新机会",
+    "zh-Hant": "正在尋找新機會",
+    "ko": "새로운 기회를 찾고 있습니다",
+    "ja": "新しい機会を探しています",
+    "ar": "أبحث عن فرص جديدة",
+    "fa": "به دنبال فرصت‌های تازه هستم",
+    "fr": "À la recherche de nouvelles opportunités",
+    "de": "Auf der Suche nach neuen Chancen",
+    "es": "Busco nuevas oportunidades",
+    "pt": "À procura de novas oportunidades",
+    "it": "Cerco nuove opportunità",
+    "ru": "Ищу новые возможности",
+    "tr": "Yeni fırsatlar arıyorum",
+    "nl": "Op zoek naar nieuwe kansen",
+    "sv": "Söker nya möjligheter"
+};
   let phase = $state<'mask' | 'opening' | 'portrait' | 'closing'>('mask');
   const visible = $derived(phase !== 'mask');
   const returning = $derived(phase === 'closing');
@@ -199,6 +231,9 @@
   <div class="intro">
     <p class="role">{t.role}</p>
     <p class="bio">{t.lead}</p>
+    <a class="availability" href="#contact">
+      {availability[locale] ?? availability.en}<ArrowUpRight size={18} aria-hidden="true" />
+    </a>
   </div>
   <section class="about" aria-labelledby="about-heading" dir="auto">
     <div class="portrait-frame"><img decoding="async" fetchpriority="low" src={base + t.photo} alt="Parth Sidhu" /></div>
@@ -426,6 +461,16 @@
       display: none;
     }
   }
+  .availability {
+    display:inline-flex;align-items:center;gap:.55em;max-width:100%;
+    background:#ffcf36;color:#100e10;border:2px solid;
+    padding:.35em .75em;box-shadow:3px 3px #100e10;
+    font:800 clamp(15px,1.35cqw,21px)/1.2 var(--sans);
+    text-decoration:none;transform:rotate(-1deg);margin:0 0 14px;
+  }
+  .availability:lang(en){font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.035em}
+  .availability::before{content:"";width:.6em;height:.6em;flex:none;background:#cd161c;border:1px solid #100e10}
+  .availability:hover,.availability:focus-visible{background:#bd1420;color:white;border-color:#100e10}
   .about {
     order: 3;
     width: 100%;
