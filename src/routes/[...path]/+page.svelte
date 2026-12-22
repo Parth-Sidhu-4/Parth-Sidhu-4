@@ -137,7 +137,7 @@
         />
       </span>
     </a>
-    <nav id="navigation" class={{ menu }} aria-label="Main">
+    <nav id="navigation" class={{ menu }} aria-label={t.menu}>
       {#each nav as [id, key]}
         <a
           href={href(id)}
@@ -173,7 +173,7 @@
     </label>
     <button
       class="menuToggle"
-      aria-label="Menu"
+      aria-label={t.menu}
       aria-controls="navigation"
       aria-expanded={menu}
       onclick={() => (menu = !menu)}
@@ -201,8 +201,8 @@
                 open(entry.id);
               }}
             >
-              <span class="byline">
-                {entry.lang === 'hi' ? 'लेख' : entry.type} / {entry.lang}
+              <span class="byline" lang={lang.tag} dir={lang.info.rtl ? 'rtl' : 'ltr'}>
+                <span>{t[entry.type]} / <bdi>{entry.lang}</bdi></span>
                 <ArrowUpRight />
               </span>
               <strong>{entry.title}</strong><span>{entry.abstract}</span>
@@ -245,12 +245,12 @@
   {#if scrolled}<a
       class="lift"
       href={active === 'writing' ? '#writing' : '#index'}
-      aria-label="Back to top"
+      aria-label={t.top}
     >
       <img src={base + '/spider.svg'} alt="" />
     </a>{/if}
   <footer dir="ltr">
-    <span>© Parth Sidhu</span><a href={base+'/credits/'}>Credits &amp; privacy</a><span>
+    <span>© Parth Sidhu</span><a href={base+'/credits/'}><bdi>{t.credits_privacy}</bdi></a><span>
       Parth’s Almanac
     </span>
   </footer>

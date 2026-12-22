@@ -53,5 +53,10 @@
   "play": "Reproduzir",
   "pause": "Pausar",
   "install": "Instalar aplicativo",
-  "ios_install": "Compartilhar → Adicionar à Tela de Início"
+  "ios_install": "Compartilhar → Adicionar à Tela de Início",
+  "poem": "Poema",
+  "article": "Artigo",
+  "menu": "Menu",
+  "top": "Voltar ao topo",
+  "credits_privacy": "Créditos e privacidade"
 }

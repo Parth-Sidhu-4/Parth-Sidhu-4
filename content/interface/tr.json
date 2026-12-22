@@ -53,5 +53,10 @@
   "play": "Oynat",
   "pause": "Duraklat",
   "install": "Uygulamayı yükle",
-  "ios_install": "Paylaş → Ana Ekrana Ekle"
+  "ios_install": "Paylaş → Ana Ekrana Ekle",
+  "poem": "Şiir",
+  "article": "Makale",
+  "menu": "Menü",
+  "top": "Başa dön",
+  "credits_privacy": "Emeği geçenler ve gizlilik"
 }

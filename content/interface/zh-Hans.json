@@ -53,5 +53,10 @@
   "play": "播放",
   "pause": "暂停",
   "install": "安装应用",
-  "ios_install": "分享 → 添加到主屏幕"
+  "ios_install": "分享 → 添加到主屏幕",
+  "poem": "诗歌",
+  "article": "文章",
+  "menu": "菜单",
+  "top": "返回顶部",
+  "credits_privacy": "致谢与隐私"
 }

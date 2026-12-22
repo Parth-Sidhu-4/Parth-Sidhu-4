@@ -53,5 +53,10 @@
   "play": "재생",
   "pause": "일시정지",
   "install": "앱 설치",
-  "ios_install": "공유 → 홈 화면에 추가"
+  "ios_install": "공유 → 홈 화면에 추가",
+  "poem": "시",
+  "article": "글",
+  "menu": "메뉴",
+  "top": "맨 위로",
+  "credits_privacy": "크레딧 및 개인정보 보호"
 }

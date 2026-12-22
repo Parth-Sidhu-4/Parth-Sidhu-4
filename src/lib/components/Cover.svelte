@@ -204,7 +204,7 @@
       {#each t.about_story.split(/\r?\n/).filter(line => line.trim()) as paragraph}
         <p>{paragraph}</p>
       {/each}
-      <p><em>{t.about_poet}</em></p>
+      <p><a class="poet" href={base + '/writing/'} title={t.nav_poems_articles}><em>{t.about_poet}</em></a></p>
       <p><strong><em>{t.about_closing}</em></strong></p>
       <div class="actions">
         <a class="solid" href="#projects">{t.explore} <ArrowDown /></a>
@@ -446,6 +446,15 @@
     font: 400 clamp(17px, 1.34cqw, 23px)/1.38 var(--sans);
     margin-top: 0.22em;
     overflow-wrap: anywhere;
+  }
+  .poet {
+    color: var(--red);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.16em;
+  }
+  .poet:hover, .poet:focus-visible {
+    text-decoration-thickness: 0.13em;
   }
   .about .actions {
     margin-top: 1em;

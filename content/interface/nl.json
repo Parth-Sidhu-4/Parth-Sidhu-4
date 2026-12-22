@@ -53,5 +53,10 @@
   "play": "Afspelen",
   "pause": "Pauzeren",
   "install": "App installeren",
-  "ios_install": "Deel → Zet op beginscherm"
+  "ios_install": "Deel → Zet op beginscherm",
+  "poem": "Gedicht",
+  "article": "Artikel",
+  "menu": "Menu",
+  "top": "Terug naar boven",
+  "credits_privacy": "Credits en privacy"
 }

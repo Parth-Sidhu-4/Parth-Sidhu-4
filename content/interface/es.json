@@ -53,5 +53,10 @@
   "play": "Reproducir",
   "pause": "Pausar",
   "install": "Instalar la app",
-  "ios_install": "Compartir → Añadir a pantalla de inicio"
+  "ios_install": "Compartir → Añadir a pantalla de inicio",
+  "poem": "Poema",
+  "article": "Artículo",
+  "menu": "Menú",
+  "top": "Volver arriba",
+  "credits_privacy": "Créditos y privacidad"
 }

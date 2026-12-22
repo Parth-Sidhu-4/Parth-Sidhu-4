@@ -53,5 +53,10 @@
   "play": "Play",
   "pause": "Pause",
   "install": "Install app",
-  "ios_install": "Share → Add to Home Screen"
+  "ios_install": "Share → Add to Home Screen",
+  "poem": "Poem",
+  "article": "Article",
+  "menu": "Menu",
+  "top": "Back to top",
+  "credits_privacy": "Credits & privacy"
 }

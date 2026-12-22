@@ -53,5 +53,10 @@
   "play": "Abspielen",
   "pause": "Pausieren",
   "install": "App installieren",
-  "ios_install": "Teilen → Zum Home-Bildschirm"
+  "ios_install": "Teilen → Zum Home-Bildschirm",
+  "poem": "Gedicht",
+  "article": "Artikel",
+  "menu": "Menü",
+  "top": "Nach oben",
+  "credits_privacy": "Bild- und Quellennachweise und Datenschutz"
 }

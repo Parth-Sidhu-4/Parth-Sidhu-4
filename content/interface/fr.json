@@ -53,5 +53,10 @@
   "play": "Lecture",
   "pause": "Pause",
   "install": "Installer l’application",
-  "ios_install": "Partager → Sur l’écran d’accueil"
+  "ios_install": "Partager → Sur l’écran d’accueil",
+  "poem": "Poème",
+  "article": "Article",
+  "menu": "Menu",
+  "top": "Retour en haut",
+  "credits_privacy": "Crédits et confidentialité"
 }

@@ -53,5 +53,10 @@
   "play": "Riproduci",
   "pause": "Pausa",
   "install": "Installa app",
-  "ios_install": "Condividi → Aggiungi alla schermata Home"
+  "ios_install": "Condividi → Aggiungi alla schermata Home",
+  "poem": "Poesia",
+  "article": "Articolo",
+  "menu": "Menu",
+  "top": "Torna in alto",
+  "credits_privacy": "Crediti e privacy"
 }

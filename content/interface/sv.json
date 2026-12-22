@@ -53,5 +53,10 @@
   "play": "Spela upp",
   "pause": "Pausa",
   "install": "Installera appen",
-  "ios_install": "Dela → Lägg till på hemskärmen"
+  "ios_install": "Dela → Lägg till på hemskärmen",
+  "poem": "Dikt",
+  "article": "Artikel",
+  "menu": "Meny",
+  "top": "Till toppen",
+  "credits_privacy": "Medverkande och integritet"
 }

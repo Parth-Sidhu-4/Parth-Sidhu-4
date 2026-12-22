@@ -1,10 +1,12 @@
 <script lang="ts">
+  import { language } from '$lib/language.svelte';
+  const lang = language();
   import site from '$lib/data/site.json';
   import { socials } from '$lib/catalog';
 
   let { writing, detail }: { writing: boolean; detail: string } = $props();
   const canonical = $derived(writing ? site.home + 'writing/' : site.home);
-  const title = $derived(writing ? site.writingTitle : site.title);
+  const title = $derived(writing ? (lang.code === 'en' ? site.writingTitle : site.name + ' | ' + lang.words.nav_poems_articles) : site.title);
   const description = $derived(writing ? site.writingDescription : site.description);
   const preview = site.home + 'images/almanac-share.png';
   const person = {

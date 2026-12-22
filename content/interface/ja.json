@@ -53,5 +53,10 @@
   "play": "再生",
   "pause": "一時停止",
   "install": "アプリをインストール",
-  "ios_install": "共有 → ホーム画面に追加"
+  "ios_install": "共有 → ホーム画面に追加",
+  "poem": "詩",
+  "article": "記事",
+  "menu": "メニュー",
+  "top": "ページ上部へ",
+  "credits_privacy": "クレジットとプライバシー"
 }
