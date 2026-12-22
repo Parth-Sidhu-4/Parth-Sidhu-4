@@ -17,13 +17,23 @@ function asset(src) {
   assert(/^\/(uploads|logos|images)\/[^?#]+\.(webp|png|jpe?g)$/i.test(src)&&!src.includes('..')&&existsSync('static'+src), 'Invalid image '+src);
   return src;
 }
+const resumes=read('content/resumes');
+for(const role of ['communication','hardware','software']){
+  const path=resumes[role];
+  assert(/^\/resumes\/[^?#\\]+\.pdf$/i.test(path) && !path.includes('..') && existsSync('static'+path),
+    'Select an existing PDF for '+role+' in Résumé picker');
+  assert(readFileSync('static'+path).subarray(0,5).toString()==='%PDF-', 'Invalid PDF for '+role);
+}
+write('data/resumes',resumes);
+const site=read('src/lib/data/site');
+if(site.preview) asset(site.preview);
 const projects=list('projects'), jobs=list('experience'), schools=list('education'), profile=read('content/profile');
 assert(projects.length&&jobs.length&&schools.length,'Keep at least one project, job and school');
 write('data/projects',projects.map(p=>{
   if(p.url)assert.equal(new URL(p.url).protocol,'https:');
   const art=p.art??0;
   assert(Number.isInteger(art)&&art>=0&&art<=10);
-  return {id:p.id,title:p.card||p.title.en,category:p.category,tools:p.tools,url:p.url||null,art,image:asset(p.image)};
+  return {id:p.id,title:p.card||p.title.en,category:p.category,tools:p.tools,url:p.url||null,art,image:asset(p.image),gallery:(p.gallery??[]).map(asset).filter(Boolean)};
 }));
 write('data/writing',list('writing').map(w=>{
   assert(w.body.trim()&&['poem','article'].includes(w.type));

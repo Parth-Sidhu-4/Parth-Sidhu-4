@@ -8,13 +8,14 @@
   const canonical = $derived(writing ? site.home + 'writing/' : site.home);
   const title = $derived(writing ? (lang.code === 'en' ? site.writingTitle : site.name + ' | ' + lang.words.nav_poems_articles) : site.title);
   const description = $derived(writing ? site.writingDescription : site.description);
-  const preview = site.home + 'images/almanac-share.png';
+  const customPreview = (site as {preview?: string}).preview;
+  const preview = new URL(customPreview?.slice(1) || 'images/almanac-share.png',site.home).href;
   const person = {
     '@type': 'Person',
     '@id': site.home + '#parth-sidhu',
     name: site.name,
     url: site.home,
-    image: site.home + 'images/parth.webp',
+    image: new URL(lang.words.photo.slice(1),site.home).href,
     sameAs: socials.filter(({ name }) => ['LinkedIn', 'GitHub'].includes(name)).map(({ url }) => url),
     affiliation: { '@type': 'CollegeOrUniversity', name: 'Gati Shakti Vishwavidyalaya' },
     knowsAbout: ['Wireless communications', '5G NR', 'Beamforming', 'Machine learning']
@@ -40,9 +41,11 @@
   <meta property="og:url" content={canonical} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={preview} />
+  {#if !customPreview}
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  {/if}
   <meta property="og:image:alt" content="Parth’s Almanac" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={preview} />

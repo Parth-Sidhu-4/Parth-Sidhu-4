@@ -201,11 +201,12 @@
     overflow: hidden;
     border-bottom: 2px solid black;
   }
-  .art :global(svg) {
+  .art :global(.plate) {
+    height: auto;
     aspect-ratio: 3.35;
     transition: transform 0.32s;
   }
-  .panel:hover .art :global(svg) {
+  .panel:hover .art :global(.plate) {
     transform: scale(1.07);
   }
   .art b {

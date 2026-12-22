@@ -21,13 +21,22 @@
   {:else}
   <div class="paper">
     {#if project}
+      {#if project.image}
+        <img class="project-photo" src={base + project.image} alt={title} />
+      {:else}
       <div class="project-art">
         <Plate image={project.image} art={project.art} />
         <div aria-hidden="true"><Plate image={project.image} art={project.art} /></div>
       </div>
+      {/if}
       <div class="meta" dir="ltr">{project.category} &nbsp; / &nbsp; {project.tools}</div>
       <h2>{title}</h2>
       <p class="description">{t['project_' + id + '_desc']}</p>
+      {#each project.gallery as picture}
+        <a href={base + picture} target="_blank" rel="noopener">
+          <img class="project-photo" loading="lazy" src={base + picture} alt={title} />
+        </a>
+      {/each}
       {#if project.url}<a class="solid" href={project.url} target="_blank" rel="noreferrer">
           {t.view_project_link}
           <ArrowUpRight />
@@ -35,6 +44,7 @@
     {:else if entry}
       <article lang={entry.lang} dir="ltr">
         <h2>{entry.title}</h2>
+        {#if entry.image}<img src={base + entry.image} alt="" />{/if}
         {#if entry.type === 'poem'}
           <div class="verse">{textOf(entry)}</div>
           {#if id === 'poem-lost-whispers-of-hope'}
@@ -48,9 +58,12 @@
             </a>
           {/if}
         {:else}
-          {#if entry.image}<img src={base + entry.image} alt="" />{/if}
+          {#if !entry.body.includes('<')}
+            <div class="verse">{textOf(entry)}</div>
+          {:else}
           <!-- Only repository-authored static HTML, validated by scripts/check.mjs. -->
           {@html textOf(entry)}
+          {/if}
         {/if}
       </article>
     {/if}
@@ -59,6 +72,7 @@
 </div>
 
 <style>
+  .project-photo {display:block;max-width:100%;max-height:65vh;margin:0 auto 1.25rem}
   .project-art {position:relative;overflow:hidden}
   .project-art > div {
     position:absolute;

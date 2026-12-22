@@ -1,12 +1,13 @@
 <script lang="ts">
+  import resumes from '$lib/data/resumes.json';
   import { base } from '$app/paths';
   import { ArrowUpRight, Cpu, CodeXml, Download, RadioTower } from '@lucide/svelte';
   import type { Dictionary } from '$lib/catalog';
   let { t }: { t: Dictionary } = $props();
   const suits = [
-    { file: 'Communication', label: 'resume_comms', icon: RadioTower, ink: '#65e1ef' },
-    { file: 'Hardware', label: 'resume_hardware', icon: Cpu, ink: '#ffc834' },
-    { file: 'Software_AI', label: 'resume_software', icon: CodeXml, ink: '#ff6460' },
+    { path: resumes.communication, file: 'Communication', label: 'resume_comms', icon: RadioTower, ink: '#65e1ef' },
+    { path: resumes.hardware, file: 'Hardware', label: 'resume_hardware', icon: Cpu, ink: '#ffc834' },
+    { path: resumes.software, file: 'Software_AI', label: 'resume_software', icon: CodeXml, ink: '#ff6460' },
   ].map(suit=>({...suit, filename:'Parth_Sidhu_Resume_' + suit.file + '.pdf'}));
   // iPadOS can identify itself as a Mac in desktop browsing mode.
   const download = typeof navigator !== 'undefined' && (
@@ -21,8 +22,8 @@
   <img src={base+'/spider.svg'} alt="" />
 </div>
 <div class="files">
-  {#each suits as {filename, icon: Icon, ink, label}, i}
-    <a href={base + '/resumes/' + filename} data-sveltekit-reload
+  {#each suits as {path, filename, icon: Icon, ink, label}, i}
+    <a href={base + path} data-sveltekit-reload
       download={download ? filename : undefined} target={download ? undefined : '_blank'}
       rel="noopener" style:--ink-color={ink}>
       <span class="stamp"><Icon size={32} strokeWidth={2.4}/><small dir="ltr">0{i+1}</small></span>

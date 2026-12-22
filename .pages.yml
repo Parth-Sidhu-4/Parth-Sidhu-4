@@ -1,11 +1,28 @@
 media:
+- name: uploads
+  label: Project images
   input: static/uploads
   output: /uploads
-  extensions:
-  - jpg
-  - jpeg
-  - webp
-  - png
+  extensions: [jpg, jpeg, webp, png]
+  rename: safe
+- name: pictures
+  label: Profile and writing images
+  input: static/images
+  output: /images
+  extensions: [jpg, jpeg, webp, png]
+  rename: safe
+- name: logos
+  label: Organisation logos
+  input: static/logos
+  output: /logos
+  extensions: [jpg, jpeg, webp, png]
+  rename: safe
+- name: pdfs
+  label: Résumé PDFs
+  input: static/resumes
+  output: /resumes
+  extensions: [pdf]
+  rename: safe
 i18n:
   default: en
   locales:
@@ -85,7 +102,8 @@ content:
     scheme: fields
   fields:
   - name: id
-    label: Id
+    label: Permanent ID
+    pattern: "^[a-z0-9][a-z0-9_-]*$"
     type: string
     required: true
     description: Permanent link ID, e.g. flight-radar. Use lowercase English letters,
@@ -98,10 +116,12 @@ content:
     label: Title
     type: string
     localized: true
+    description: Enter English first. Leave other languages blank to use English.
   - name: description
     label: Description
     type: text
     localized: true
+    description: Enter English first. Leave other languages blank to use English.
   - name: card
     label: Card
     type: string
@@ -115,15 +135,56 @@ content:
     type: string
     required: true
   - name: url
-    label: Url
+    label: URL
     type: string
   - name: image
-    label: Image
+    label: Project cover
     type: image
+    description: Use a wide JPG, PNG or WebP. The card crops the centre. The project dialog shows the full image.
+    options:
+      media: uploads
+  - name: gallery
+    label: Additional project images
+    type: image
+    options:
+      media: uploads
+      multiple: true
   - name: art
-    label: Art
+    label: Built-in artwork (optional)
     type: number
     description: Existing artwork index. Leave blank for new uploads.
+- name: resumes
+  label: Résumé picker
+  type: file
+  path: content/resumes.json
+  format: json
+  operations:
+    delete: false
+  fields:
+  - name: communication
+    label: Communications, telecom and networking
+    type: file
+    required: true
+    description: Upload a PDF with a new filename, select it here and save. Keep the previous file until publication succeeds.
+    options:
+      media: pdfs
+      extensions: [pdf]
+  - name: hardware
+    label: Hardware and electronics
+    type: file
+    required: true
+    description: Upload a PDF with a new filename, select it here and save. Keep the previous file until publication succeeds.
+    options:
+      media: pdfs
+      extensions: [pdf]
+  - name: software
+    label: Software and AI
+    type: file
+    required: true
+    description: Upload a PDF with a new filename, select it here and save. Keep the previous file until publication succeeds.
+    options:
+      media: pdfs
+      extensions: [pdf]
 - name: writing
   label: Writing
   type: collection
@@ -137,7 +198,8 @@ content:
     - order
   fields:
   - name: id
-    label: Id
+    label: Permanent ID
+    pattern: "^[a-z0-9][a-z0-9_-]*$"
     type: string
     required: true
     description: Permanent link ID, e.g. flight-radar. Use lowercase English letters,
@@ -173,8 +235,10 @@ content:
     required: true
     description: Plain text. Articles also support p, strong, em and br tags.
   - name: image
-    label: Image
+    label: Illustration
     type: image
+    options:
+      media: pictures
 - name: experience
   label: Experience
   type: collection
@@ -190,7 +254,8 @@ content:
     scheme: fields
   fields:
   - name: id
-    label: Id
+    label: Permanent ID
+    pattern: "^[a-z0-9][a-z0-9_-]*$"
     type: string
     required: true
     description: Permanent link ID, e.g. flight-radar. Use lowercase English letters,
@@ -218,6 +283,8 @@ content:
   - name: logo
     label: Logo
     type: image
+    options:
+      media: logos
 - name: education
   label: Education
   type: collection
@@ -233,7 +300,8 @@ content:
     scheme: fields
   fields:
   - name: id
-    label: Id
+    label: Permanent ID
+    pattern: "^[a-z0-9][a-z0-9_-]*$"
     type: string
     required: true
     description: Permanent link ID, e.g. flight-radar. Use lowercase English letters,
@@ -253,17 +321,24 @@ content:
   - name: logo
     label: Logo
     type: image
+    options:
+      media: logos
 - name: profile
   label: Profile
   type: file
+  operations:
+    delete: false
   path: content/profile.json
   format: json
   i18n:
     scheme: fields
   fields:
   - name: photo
-    label: Photo
+    label: About Me portrait
+    description: This photo is separate from the mask artwork.
     type: image
+    options:
+      media: pictures
   - name: role
     label: Role
     type: string
@@ -293,12 +368,15 @@ content:
     type: text
     localized: true
   - name: resume_summary
-    label: Résumé summary
+    label: Legacy résumé summary
+    hidden: true
     type: text
     localized: true
 - name: skills
   label: Skills
   type: file
+  operations:
+    delete: false
   path: content/skills.json
   format: json
   fields:
@@ -326,6 +404,8 @@ content:
 - name: socials
   label: Socials
   type: file
+  operations:
+    delete: false
   path: content/socials.json
   format: json
   fields:
@@ -339,12 +419,14 @@ content:
       type: string
       required: true
     - name: url
-      label: Url
+      label: URL
       type: string
       required: true
 - name: music
   label: Mixtape
   type: file
+  operations:
+    delete: false
   path: content/music.json
   format: json
   fields:
@@ -374,3 +456,49 @@ content:
       label: Vinyl label colour
       type: string
       description: Six digit hex colour including the leading hash.
+
+- name: seo
+  label: Search and sharing
+  type: file
+  path: src/lib/data/site.json
+  format: json
+  operations:
+    delete: false
+  fields:
+  - name: home
+    label: Deployment URL
+    type: string
+    readonly: true
+  - name: name
+    label: Author
+    type: string
+    required: true
+  - name: title
+    label: Homepage title
+    type: string
+    required: true
+  - name: description
+    label: Homepage description
+    type: text
+    required: true
+  - name: writingTitle
+    label: Writing page title
+    type: string
+    required: true
+  - name: writingDescription
+    label: Writing page description
+    type: text
+    required: true
+  - name: preview
+    label: Social preview
+    type: image
+    description: Use a 1200 × 630 image. Clear to restore the Almanac wordmark.
+    options:
+      media: pictures
+- name: credits
+  label: Credits and privacy
+  type: file
+  path: src/routes/credits/notice.md
+  format: raw
+  operations:
+    delete: false
