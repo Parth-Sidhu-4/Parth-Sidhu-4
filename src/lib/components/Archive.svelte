@@ -97,20 +97,18 @@
     }}
   >
     {#each projects as p, i (p.id)}
-      {#if expanded || (i >= pos && i < pos + count)}
-        <a class="panel" href={base+'/read/'+p.id+'/'} aria-haspopup="dialog" onclick={(e) => {
-          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          open(p.id);
-        }}>
-          <div class="art"><Plate image={p.image} art={p.art} /><b>{String(i + 1).padStart(2, '0')}</b></div>
-          <div class="body">
-            <small>{p.category}</small><strong dir="auto">
-              {locale === 'en' ? p.title : t['project_' + p.id + '_title']}
-            </strong><ArrowUpRight />
-          </div>
-        </a>
-      {/if}
+      <a class="panel" hidden={!(expanded || (i >= pos && i < pos + count))} href={base+'/read/'+p.id+'/'} aria-haspopup="dialog" onclick={(e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(p.id);
+      }}>
+        <div class="art"><Plate image={p.image} art={p.art} /><b>{String(i + 1).padStart(2, '0')}</b></div>
+        <div class="body">
+          <small>{p.category}</small><strong dir="auto">
+            {locale === 'en' ? p.title : t['project_' + p.id + '_title']}
+          </strong><ArrowUpRight />
+        </div>
+      </a>
     {/each}
   </div>
   {#if !expanded && last>0}<div class="thread" dir="ltr">
@@ -189,6 +187,9 @@
       transform 0.22s,
       box-shadow 0.22s;
     animation: land 0.32s ease-out;
+  }
+  .panel[hidden] {
+    display: none;
   }
   @keyframes land {
     from {
