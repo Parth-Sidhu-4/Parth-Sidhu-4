@@ -27,6 +27,12 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build:pages
+      - run: node scripts/indexnow.mjs prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-plan
+          path: indexnow-plan.json
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
@@ -57,3 +63,20 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deploy
+
+  notify:
+    needs: publish
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-plan
+      - run: node scripts/indexnow.mjs send
