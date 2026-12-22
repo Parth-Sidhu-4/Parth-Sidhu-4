@@ -60,5 +60,9 @@
   "top": "ページ上部へ",
   "credits_privacy": "クレジットとプライバシー",
   "skill_cat6_name": "通信と信号処理",
-  "skill_cat7_name": "オペレーションズ・リサーチとデータ分析"
+  "skill_cat7_name": "オペレーションズ・リサーチとデータ分析",
+  "pick_suit": "スーツを選ぼう",
+  "resume_comms": "通信・電気通信・ネットワーク",
+  "resume_hardware": "ハードウェア・電子工学（ECE）",
+  "resume_software": "ソフトウェア・AI"
 }

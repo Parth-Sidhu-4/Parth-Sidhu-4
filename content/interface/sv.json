@@ -60,5 +60,9 @@
   "top": "Till toppen",
   "credits_privacy": "Medverkande och integritet",
   "skill_cat6_name": "Kommunikation och signalbehandling",
-  "skill_cat7_name": "Operationsanalys och dataanalys"
+  "skill_cat7_name": "Operationsanalys och dataanalys",
+  "pick_suit": "Välj din dräkt",
+  "resume_comms": "Kommunikation, telekom och nätverk",
+  "resume_hardware": "Hårdvara och elektronik (ECE)",
+  "resume_software": "Programvara och AI"
 }

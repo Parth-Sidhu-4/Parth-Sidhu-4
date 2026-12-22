@@ -60,5 +60,9 @@
   "top": "Terug naar boven",
   "credits_privacy": "Credits en privacy",
   "skill_cat6_name": "Communicatie en signaalverwerking",
-  "skill_cat7_name": "Operationeel onderzoek en data-analyse"
+  "skill_cat7_name": "Operationeel onderzoek en data-analyse",
+  "pick_suit": "Kies je pak",
+  "resume_comms": "Communicatie, telecom en netwerken",
+  "resume_hardware": "Hardware en elektronica (ECE)",
+  "resume_software": "Software en AI"
 }

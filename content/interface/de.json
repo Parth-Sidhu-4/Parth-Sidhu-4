@@ -60,5 +60,9 @@
   "top": "Nach oben",
   "credits_privacy": "Bild- und Quellennachweise und Datenschutz",
   "skill_cat6_name": "Nachrichtentechnik und Signalverarbeitung",
-  "skill_cat7_name": "Operations Research und Datenanalyse"
+  "skill_cat7_name": "Operations Research und Datenanalyse",
+  "pick_suit": "Wähle deinen Anzug",
+  "resume_comms": "Kommunikation, Telekommunikation und Netzwerke",
+  "resume_hardware": "Hardware und Elektronik (ECE)",
+  "resume_software": "Software und KI"
 }

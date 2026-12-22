@@ -60,5 +60,9 @@
   "top": "返回顶部",
   "credits_privacy": "致谢与隐私",
   "skill_cat6_name": "通信与信号处理",
-  "skill_cat7_name": "运筹学与数据分析"
+  "skill_cat7_name": "运筹学与数据分析",
+  "pick_suit": "选择你的战衣",
+  "resume_comms": "通信、电信与网络",
+  "resume_hardware": "硬件与电子工程（ECE）",
+  "resume_software": "软件与人工智能"
 }

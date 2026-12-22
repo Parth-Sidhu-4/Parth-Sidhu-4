@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { X, Printer, ArrowUpRight } from '@lucide/svelte';
+  import { X, ArrowUpRight } from '@lucide/svelte';
   import { base } from '$app/paths';
 
   import { writing, projects, textOf, type Dictionary } from '$lib/catalog';
   import Plate from './Plate.svelte';
-  import Record from './Record.svelte';
+  import ResumePicker from './ResumePicker.svelte';
   let { id, t, close }: { id: string; t: Dictionary; close: () => void } = $props();
   const project = $derived(projects.find((p) => p.id === id));
   const entry = $derived(writing.find((w) => w.id === id));
@@ -15,10 +15,10 @@
 <div class="inside">
   <div class="tools">
     <button class="back" aria-label={t.close} onclick={close}><X />{t.close}</button>
-    {#if isResume}<button class="print" onclick={() => window.print()}>
-        <Printer size={18} />{t.print}
-      </button>{/if}
   </div>
+  {#if isResume}
+    <ResumePicker {t} />
+  {:else}
   <div class="paper">
     {#if project}
       <div class="project-art">
@@ -53,10 +53,9 @@
           {@html textOf(entry)}
         {/if}
       </article>
-    {:else if isResume}
-      <Record {t} resume />
     {/if}
   </div>
+  {/if}
 </div>
 
 <style>
@@ -97,12 +96,6 @@
     padding: 8px 12px 8px 4%;
     gap: 10px;
     font: 500 16px var(--mono);
-  }
-  .print {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font: 700 17px var(--sans);
   }
   .paper {
     padding: clamp(18px, 4vw, 46px);

@@ -60,5 +60,9 @@
   "top": "Torna in alto",
   "credits_privacy": "Crediti e privacy",
   "skill_cat6_name": "Telecomunicazioni ed elaborazione dei segnali",
-  "skill_cat7_name": "Ricerca operativa e analisi dei dati"
+  "skill_cat7_name": "Ricerca operativa e analisi dei dati",
+  "pick_suit": "Scegli il tuo costume",
+  "resume_comms": "Comunicazioni, telecomunicazioni e reti",
+  "resume_hardware": "Hardware ed elettronica (ECE)",
+  "resume_software": "Software e IA"
 }

@@ -60,5 +60,9 @@
   "top": "맨 위로",
   "credits_privacy": "크레딧 및 개인정보 보호",
   "skill_cat6_name": "통신 및 신호 처리",
-  "skill_cat7_name": "경영과학 및 데이터 분석"
+  "skill_cat7_name": "경영과학 및 데이터 분석",
+  "pick_suit": "슈트를 선택하세요",
+  "resume_comms": "통신·전기통신·네트워크",
+  "resume_hardware": "하드웨어·전자공학(ECE)",
+  "resume_software": "소프트웨어·AI"
 }

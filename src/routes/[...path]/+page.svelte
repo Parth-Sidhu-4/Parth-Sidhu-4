@@ -258,6 +258,7 @@
 
 {#if valid}
   <dialog
+    style:width={selected === 'resume' ? 'min(92vw, 570px)' : undefined}
     bind:this={dialog}
     aria-label={pageTitle}
     oncancel={(e) => {

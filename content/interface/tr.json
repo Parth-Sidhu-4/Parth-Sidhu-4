@@ -60,5 +60,9 @@
   "top": "Başa dön",
   "credits_privacy": "Emeği geçenler ve gizlilik",
   "skill_cat6_name": "Haberleşme ve sinyal işleme",
-  "skill_cat7_name": "Yöneylem araştırması ve veri analizi"
+  "skill_cat7_name": "Yöneylem araştırması ve veri analizi",
+  "pick_suit": "Kostümünü seç",
+  "resume_comms": "Haberleşme, telekom ve ağlar",
+  "resume_hardware": "Donanım ve elektronik (ECE)",
+  "resume_software": "Yazılım ve yapay zekâ"
 }

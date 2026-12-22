@@ -60,5 +60,9 @@
   "top": "Back to top",
   "credits_privacy": "Credits & privacy",
   "skill_cat6_name": "Communications & Signal Processing",
-  "skill_cat7_name": "Operations Research & Analytics"
+  "skill_cat7_name": "Operations Research & Analytics",
+  "pick_suit": "Pick a suit",
+  "resume_comms": "Communications, Telecom & Networking",
+  "resume_hardware": "Hardware & Electronics (ECE)",
+  "resume_software": "Software & AI"
 }
